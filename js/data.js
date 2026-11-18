@@ -30,7 +30,7 @@ window.PORTFOLIO = {
   // Se muestra en PERFIL como "QUEST LOG"
   experiencia: [
     { puesto: "Automatización de back office", lugar: "Empresa real", periodo: "Hoy", detalle: "Extracción de datos de PDFs, reportes y alertas automáticas, y el motor de extracción bancaria en producción." },
-    { puesto: "Automatización freelance", lugar: "Fiverr · Workana · Upwork", periodo: "2025 — hoy", detalle: "Bots de Telegram y WhatsApp y flujos en n8n y Apps Script a medida. Ej.: bot de vinos (ventas, gastos y stock en Sheets) y demo de alertas de vencimientos impositivos (Sheet + Gmail + log)." },
+    { puesto: "Automatización freelance", lugar: "Fiverr · Workana · Upwork", periodo: "2025 — hoy", detalle: "Bots de Telegram y WhatsApp y flujos en n8n y Apps Script a medida. Ej.: bot de vinos (ventas, gastos y stock en Sheets) y demo de alertas automáticas de vencimientos y recordatorios (Sheet + Gmail + log)." },
     { puesto: "AI Automation", lugar: "Soy Henry", periodo: "En curso", detalle: "Formación en automatización con inteligencia artificial." },
     { puesto: "Python", lugar: "Coderhouse", periodo: "2023", detalle: "Curso de 52 horas (13 semanas). Top 10 del curso." },
     { puesto: "Ciberseguridad", lugar: "Coderhouse", periodo: "2022", detalle: "Curso de 30 horas (8 semanas), certificado por Delta Protect." },

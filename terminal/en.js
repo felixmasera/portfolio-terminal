@@ -10,6 +10,14 @@ window.PORTFOLIO_EN = {
   disponibilidad: "4 h/day, Monday to Friday · Mendoza (UTC-3)",
   destacado: "Approved template in the official n8n gallery: extracting transactions from bank statement PDFs into Google Sheets with Gemini",
   grupos: { "AUTOMATIZACIÓN": "AUTOMATION", "IA": "AI", "DATOS": "DATA", "CONFIABILIDAD": "RELIABILITY" },
+  // experiencia.txt en inglés (por "puesto" en data.js)
+  experiencia: {
+    "Automatización de back office": { puesto: "Back-office automation", lugar: "Real company", periodo: "Now", detalle: "Data extraction from PDFs, automated reports and alerts, and the bank statement extraction engine in production." },
+    "Automatización freelance": { puesto: "Freelance automation", periodo: "2025 — now", detalle: "Custom Telegram and WhatsApp bots and n8n and Apps Script workflows. E.g.: a wine bot (sales, expenses and stock in Sheets) and a demo of automatic due-date alerts and reminders (Sheet + Gmail + log)." },
+    "AI Automation": { periodo: "In progress", detalle: "Training in automation with artificial intelligence." },
+    "Python": { detalle: "52-hour course (13 weeks). Top 10 of the class." },
+    "Ciberseguridad": { puesto: "Cybersecurity", detalle: "30-hour course (8 weeks), certified by Delta Protect." },
+  },
   habilidades: {
     "Bots de Telegram": "Telegram bots",
     "Bots de WhatsApp": "WhatsApp bots",

@@ -67,6 +67,14 @@
     const bio = idioma === "en" ? (EN.bio || D.bio) : D.bio;
     bio.forEach((p, i) => out(esc(p), i ? "" : "", "p").style.marginTop = i ? "10px" : "0");
   }
+  function verExperiencia() {
+    txt(L("# experiencia y formación", "# experience and education"), "dim");
+    D.experiencia.forEach(orig => {
+      const x = { ...orig, ...((idioma === "en" && (EN.experiencia || {})[orig.puesto]) || {}) };
+      out(`<span class="acc b">${esc(x.puesto)}</span> <span class="dim">· ${esc(x.lugar)} · ${esc(x.periodo)}</span>`).style.marginTop = "10px";
+      txt(x.detalle || "");
+    });
+  }
   function verServicios() {
     SERVICIOS[idioma].forEach(([t, d]) => { out(esc(t), "", "h2"); txt(d); });
   }
@@ -119,12 +127,13 @@ curl -X POST /  -d form-name=contacto  -d nombre="$nombre"  -d email="$mail"  -d
   /* ============================ ARCHIVOS ============================ */
   function sistema() {
     const N = idioma === "en"
-      ? { sobre: "about.txt", serv: "services.txt", hab: "skills.txt", proy: "projects", cont: "contact.sh", log: "errors.log" }
-      : { sobre: "sobre-mi.txt", serv: "servicios.txt", hab: "habilidades.txt", proy: "proyectos", cont: "contacto.sh", log: "errores.log" };
+      ? { sobre: "about.txt", exp: "experience.txt", serv: "services.txt", hab: "skills.txt", proy: "projects", cont: "contact.sh", log: "errors.log" }
+      : { sobre: "sobre-mi.txt", exp: "experiencia.txt", serv: "servicios.txt", hab: "habilidades.txt", proy: "proyectos", cont: "contacto.sh", log: "errores.log" };
     const proyectos = {};
     PROYECTOS.forEach(orig => { proyectos[slug(proyectoT(orig).titulo) + ".md"] = { tipo: "archivo", ver: () => verProyecto(orig), orig }; });
     const hijos = {
       [N.sobre]: { tipo: "archivo", ver: verSobre },
+      [N.exp]: { tipo: "archivo", ver: verExperiencia },
       [N.serv]: { tipo: "archivo", ver: verServicios },
       [N.hab]: { tipo: "archivo", ver: verHabilidades },
       [N.proy]: { tipo: "dir", hijos: proyectos },
@@ -270,7 +279,7 @@ curl -X POST /  -d form-name=contacto  -d nombre="$nombre"  -d email="$mail"  -d
       const fila = (titulo, cmds) => out(`<span class="dim">${esc(titulo.padEnd(10))}</span>${cmds.map(c => f(c, c)).join(" · ")}`);
       txt(L("comandos (tocá cualquiera):", "commands (tap any of them):"));
       fila(L("navegar", "browse"), ["ls", `cd ${N.proy}`, `cat ${N.sobre}`, "pwd", "clear"]);
-      fila(L("sobre mí", "about me"), ["neofetch", "whoami", "man felix", `cat ${N.hab}`]);
+      fila(L("sobre mí", "about me"), ["neofetch", "whoami", "man felix", `cat ${N.exp}`, `cat ${N.hab}`]);
       fila(L("hablemos", "let's talk"), ["./" + N.cont, L("diagnostico", "diagnose"), L("preguntar ¿qué hacés?", "ask what do you do?")]);
       fila(L("ver", "see"), ["demo", L("proyectos", "projects"), "cv", "linkedin"]);
       fila("extras", [L("tema ambar", "theme amber"), L("idioma en", "lang es"), L("clima", "weather"), "history", "date"]);
