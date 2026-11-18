@@ -1,11 +1,10 @@
 {
-  "name": "portfolio-cuarto-90s",
+  "name": "portfolio-terminal",
   "private": true,
   "type": "module",
-  "description": "Portfolio interactivo: cuarto de los 90 con funciones de Netlify para el chat con IA y los récords del arcade",
+  "description": "Portfolio en forma de terminal, con funciones de Netlify para el chat con IA",
   "dependencies": {
     "@anthropic-ai/sdk": "^0.137.0",
-    "@netlify/blobs": "^11.1.5",
-    "gsap": "^3.15.0"
+    "@netlify/blobs": "^11.1.5"
   }
 }

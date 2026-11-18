@@ -1,4 +1,4 @@
-/* Portfolio en terminal (portada del sitio; el cuarto retro está en /cuarto/): una sesión de zsh con archivos, comandos de Linux, errores que ayudan y secretos.
+/* Portfolio en terminal: una sesión de zsh con archivos, comandos de Linux, errores que ayudan y secretos.
    El contenido sale de window.PORTFOLIO (/js/data.js) y el inglés de window.PORTFOLIO_EN (/terminal/en.js). */
 (() => {
   "use strict";
@@ -259,7 +259,7 @@ curl -X POST /  -d form-name=contacto  -d nombre="$nombre"  -d email="$mail"  -d
       fila(L("navegar", "browse"), ["ls", `cd ${N.proy}`, `cat ${N.sobre}`, "pwd", "clear"]);
       fila(L("sobre mí", "about me"), ["neofetch", "whoami", "man felix", `cat ${N.hab}`]);
       fila(L("hablemos", "let's talk"), ["./" + N.cont, L("diagnostico", "diagnose"), L("preguntar ¿qué hacés?", "ask what do you do?")]);
-      fila(L("ver", "see"), ["demo", L("proyectos", "projects"), "cv", "linkedin", L("cuarto", "room")]);
+      fila(L("ver", "see"), ["demo", L("proyectos", "projects"), "cv", "linkedin"]);
       fila("extras", [L("tema ambar", "theme amber"), L("idioma en", "lang es"), L("clima", "weather"), "history", "date"]);
       txt(L("también podés escribir una pregunta, como en un chat.", "you can also type a question, like in a chat."), "dim");
       out(`👀 ${L(`hay 3 secretos (encontraste ${hallados.length})`, `there are 3 secrets (you found ${hallados.length})`)} · ${f(L("pista", "hint"), L("pista", "hint"))}`, "dim");
@@ -382,7 +382,6 @@ ${SERVICIOS[idioma].map(([t]) => `       • ${esc(t)}`).join("\n")}
     habilidades() { return CMDS.cat([FS.N.hab]); },
     contacto(args, id) { return contacto(id); },
     cv() { return CMDS.open(["~/cv.pdf"]); },
-    cuarto() { txt(L("abriendo la versión retro (el cuarto)…", "opening the retro version (the room)…"), "dim"); location.href = "/cuarto/"; },
     linkedin() { return CMDS.open(["~/linkedin.url"]); },
 
     demo: (args, id) => (/^(extracto|statement|banco|bank)/i.test(args[0] || "") ? pasos(id, [
@@ -557,14 +556,14 @@ ${SERVICIOS[idioma].map(([t]) => `       • ${esc(t)}`).join("\n")}
     ayuda: "help", "?": "help", limpiar: "clear", cls: "clear", abrir: "open", ver: "cat", logout: "exit", salir: "exit",
     vi: "vim", nano: "vim", emacs: "vim", ask: "preguntar", theme: "tema", lang: "idioma", language: "idioma", weather: "clima",
     break: "romper", autopilot: "piloto", konami: "piloto", hint: "pista", pistas: "pista", "???": "misterio",
-    services: "servicios", projects: "proyectos", room: "cuarto", retro: "cuarto", skills: "habilidades", contact: "contacto",
+    services: "servicios", projects: "proyectos", skills: "habilidades", contact: "contacto",
     diagnose: "diagnostico", "diagnóstico": "diagnostico", "quien-soy": "whoami", quiensoy: "whoami",
   };
   const NOMBRES = {
     es: ["help", "ayuda", "ls", "cd", "pwd", "cat", "open", "clear", "whoami", "date", "uptime", "history", "man", "neofetch", "echo",
-      "demo", "diagnostico", "preguntar", "tema", "idioma", "clima", "pista", "servicios", "proyectos", "habilidades", "contacto", "cv", "linkedin", "cuarto", "ping", "exit"],
+      "demo", "diagnostico", "preguntar", "tema", "idioma", "clima", "pista", "servicios", "proyectos", "habilidades", "contacto", "cv", "linkedin", "ping", "exit"],
     en: ["help", "ls", "cd", "pwd", "cat", "open", "clear", "whoami", "date", "uptime", "history", "man", "neofetch", "echo",
-      "demo", "diagnose", "ask", "theme", "lang", "weather", "hint", "services", "projects", "skills", "contact", "cv", "linkedin", "room", "ping", "exit"],
+      "demo", "diagnose", "ask", "theme", "lang", "weather", "hint", "services", "projects", "skills", "contact", "cv", "linkedin", "ping", "exit"],
   };
 
   /* ---------- tema (color de acento) ---------- */

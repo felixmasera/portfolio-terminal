@@ -3,13 +3,7 @@
   publish = "dist"
   functions = "netlify/functions"
 
-# GSAP no cambia nunca: que el navegador lo guarde un año
-[[headers]]
-  for = "/js/vendor/*"
-  [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
-
-# imágenes, sprites, audio y CV: un día en caché y después se actualiza en segundo plano
+# CV: un día en caché y después se actualiza en segundo plano
 [[headers]]
   for = "/assets/*"
   [headers.values]
@@ -18,24 +12,12 @@
 # index.html, css y js (incluido data.js) quedan con la revalidación normal de Netlify,
 # así cualquier cambio se ve al instante.
 
-# La portada es la terminal (index.html). El cuarto retro vive en /cuarto/ y sigue usando
-# css/, js/ y assets/ de la raíz: estas reglas los sirven también desde /cuarto/ sin duplicarlos.
+# El sitio es solo la terminal. Las direcciones viejas (el cuarto retro y /terminal/) llevan a la portada.
 [[redirects]]
-  from = "/cuarto/css/*"
-  to = "/css/:splat"
-  status = 200
+  from = "/cuarto/*"
+  to = "/"
+  status = 301
 
-[[redirects]]
-  from = "/cuarto/js/*"
-  to = "/js/:splat"
-  status = 200
-
-[[redirects]]
-  from = "/cuarto/assets/*"
-  to = "/assets/:splat"
-  status = 200
-
-# la terminal antes estaba en /terminal/: ahora es la portada
 [[redirects]]
   from = "/terminal"
   to = "/"
