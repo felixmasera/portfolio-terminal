@@ -116,20 +116,30 @@ window.PORTFOLIO = {
   // nivel: 0 a 100 (modesto, a ajustar por Felix)
   habilidades: [
     { grupo: "AUTOMATIZACIÓN", items: [
-      { nombre: "n8n", nivel: 70 },
-      { nombre: "Google Apps Script", nivel: 60 },
-      { nombre: "Bots de Telegram", nivel: 70 },
-      { nombre: "Bots de WhatsApp", nivel: 55 },
+      { nombre: "n8n", nivel: 80 },
+      { nombre: "Google Apps Script", nivel: 70 },
+      { nombre: "Bots de Telegram", nivel: 80 },
+      { nombre: "Bots de WhatsApp", nivel: 70 },
+      { nombre: "Make / Zapier", nivel: 30 },
+      { nombre: "Webhooks / APIs REST", nivel: 70 },
     ]},
     { grupo: "IA", items: [
-      { nombre: "Agentes de IA", nivel: 65 },
-      { nombre: "Claude / APIs de IA", nivel: 65 },
-      { nombre: "Prompts", nivel: 70 },
+      { nombre: "Agentes de IA", nivel: 80 },
+      { nombre: "Claude / APIs de IA", nivel: 80 },
+      { nombre: "Prompts", nivel: 80 },
+      { nombre: "RAG", nivel: 60 },
+      { nombre: "Multiagente", nivel: 70 },
     ]},
     { grupo: "DATOS", items: [
       { nombre: "Python", nivel: 55 },
       { nombre: "Google Sheets / Excel", nivel: 75 },
       { nombre: "OCR", nivel: 50 },
+      { nombre: "Airtable", nivel: 70 },
+      { nombre: "Extracción de PDFs", nivel: 80 },
+    ]},
+    { grupo: "CONFIABILIDAD", items: [
+      { nombre: "Manejo de errores y alertas", nivel: 80 },
+      { nombre: "Aprobación humana", nivel: 80 },
     ]},
   ],
 
