@@ -425,13 +425,13 @@ body.zoomed #ps-label, body.zoomed .hot-label { animation-play-state: paused !im
 #hud { z-index: 60; }
 .hud-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 #hud .hud-row > * { pointer-events: auto; }
-#skip-btn, #svc-link {
+#skip-btn, #svc-link, #term-link {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px;
   font: 21px/1 var(--term); letter-spacing: 1px; text-decoration: none; opacity: 1; color: var(--dim);
   border: 1px solid var(--line); border-radius: 3px; background: rgba(7, 4, 15, .55);
 }
-#svc-link { color: var(--cyan); }
-#skip-btn:hover, #skip-btn:focus-visible, #svc-link:hover, #svc-link:focus-visible { border-color: var(--yellow); color: var(--yellow); }
+#svc-link, #term-link { color: var(--cyan); }
+#skip-btn:hover, #skip-btn:focus-visible, #svc-link:hover, #svc-link:focus-visible, #term-link:hover, #term-link:focus-visible { border-color: var(--yellow); color: var(--yellow); }
 body:not(.idle) #hud .hud-row > * { pointer-events: none; }
 /* PRESS START: el botón principal de la intro */
 .intro-start {

@@ -1,4 +1,4 @@
-/* Portfolio en terminal: una sesión de zsh con archivos, comandos de Linux, errores que ayudan y secretos.
+/* Portfolio en terminal (portada del sitio; el cuarto retro está en /cuarto/): una sesión de zsh con archivos, comandos de Linux, errores que ayudan y secretos.
    El contenido sale de window.PORTFOLIO (/js/data.js) y el inglés de window.PORTFOLIO_EN (/terminal/en.js). */
 (() => {
   "use strict";
@@ -382,7 +382,7 @@ ${SERVICIOS[idioma].map(([t]) => `       • ${esc(t)}`).join("\n")}
     habilidades() { return CMDS.cat([FS.N.hab]); },
     contacto(args, id) { return contacto(id); },
     cv() { return CMDS.open(["~/cv.pdf"]); },
-    cuarto() { txt(L("abriendo la versión retro (el cuarto)…", "opening the retro version (the room)…"), "dim"); location.href = "/"; },
+    cuarto() { txt(L("abriendo la versión retro (el cuarto)…", "opening the retro version (the room)…"), "dim"); location.href = "/cuarto/"; },
     linkedin() { return CMDS.open(["~/linkedin.url"]); },
 
     demo: (args, id) => (/^(extracto|statement|banco|bank)/i.test(args[0] || "") ? pasos(id, [
