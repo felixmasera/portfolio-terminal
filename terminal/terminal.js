@@ -75,6 +75,46 @@
       txt(x.detalle || "");
     });
   }
+  // el CV como texto, con links y botones para bajar el PDF
+  function verCv() {
+    const C = { ...D.cv, ...((idioma === "en" && EN.cv) || {}) };
+    const c = D.contacto;
+    const corto = (u) => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+    const link = (u) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(corto(u))}</a>`;
+    const seccion = (t) => { out(`## ${esc(t)}`, "acc b").style.marginTop = "12px"; };
+    out(`<span class="b">${esc(D.nombre.toUpperCase())}</span> — ${esc(C.titulo)}`, "acc");
+    txt(`${L(D.disponibilidad || "", EN.disponibilidad || "")} · ${L("remoto", "remote")}`, "dim");
+    out([location.origin, c.linkedin, c.github].filter(Boolean).map(link).join(" · "));
+    seccion(L("perfil", "summary"));
+    txt(idioma === "en" ? (EN.bio || D.bio)[0] : D.bio[0]);
+    seccion(L("habilidades", "skills"));
+    D.habilidades.forEach(g => out(`<span class="dim">${esc(nombreGrupo(g.grupo).toLowerCase())}</span><span>${esc(g.items.map(s => nombreHab(s.nombre)).join(" · "))}</span>`, "cvhab", "div"));
+    out(`<span class="dim">${L("idiomas", "languages")}</span><span>${esc(C.idiomas)}</span>`, "cvhab", "div");
+    seccion(L("proyectos", "projects"));
+    PROYECTOS.forEach(orig => {
+      const p = proyectoT(orig);
+      out(`▸ <span class="b">${esc(p.titulo)}</span> — ${esc(p.resumen || "")}${p.codigo ? ` ${link(p.codigo)}` : ""}`);
+    });
+    seccion(L("experiencia", "experience"));
+    C.trabajos.forEach(x => {
+      out(`<span class="b">${esc(x.puesto)}</span> <span class="dim">· ${esc(x.lugar)} · ${esc(x.periodo)}</span>`);
+      if (x.detalle) txt("  " + x.detalle, "dim");
+    });
+    seccion(L("formación", "education"));
+    C.formacion.forEach(f => txt("· " + f));
+    const descargas = [
+      c.cv && `<button type="button" data-run="wget ~/cv.pdf">↓ ${L("descargar PDF", "download PDF (Spanish)")}</button>`,
+      c.cvEn && `<button type="button" data-run="wget ~/cv-en.pdf">↓ ${L("PDF en inglés", "download PDF (English)")}</button>`,
+    ].filter(Boolean);
+    if (descargas.length) out(descargas.join(""), "acciones", "div").style.marginTop = "12px";
+  }
+  // nombre de commit corto y siempre igual para el mismo texto
+  const hashCorto = (s) => { let h = 5381; for (const ch of s) h = ((h * 33) ^ ch.charCodeAt(0)) >>> 0; return h.toString(16).padStart(7, "0").slice(0, 7); };
+  function descargar(url, nombre) {
+    const a = document.createElement("a");
+    a.href = url; a.download = nombre;
+    document.body.appendChild(a); a.click(); a.remove();
+  }
   function verServicios() {
     SERVICIOS[idioma].forEach(([t, d]) => { out(esc(t), "", "h2"); txt(d); });
   }
@@ -141,6 +181,7 @@ curl -X POST /  -d form-name=contacto  -d nombre="$nombre"  -d email="$mail"  -d
       [N.log]: { tipo: "archivo", ver: verErrores },
       ".secretos": { tipo: "archivo", ver: verSecretos },
     };
+    if (D.cv) hijos["cv.md"] = { tipo: "archivo", ver: verCv };
     if (D.contacto.cv) hijos["cv.pdf"] = { tipo: "enlace", url: "/" + D.contacto.cv, pdf: true };
     if (D.contacto.cvEn) hijos["cv-en.pdf"] = { tipo: "enlace", url: "/" + D.contacto.cvEn, pdf: true };
     if (D.contacto.linkedin) hijos["linkedin.url"] = { tipo: "enlace", url: D.contacto.linkedin };
@@ -281,7 +322,7 @@ curl -X POST /  -d form-name=contacto  -d nombre="$nombre"  -d email="$mail"  -d
       fila(L("navegar", "browse"), ["ls", `cd ${N.proy}`, `cat ${N.sobre}`, "pwd", "clear"]);
       fila(L("sobre mí", "about me"), ["neofetch", "whoami", "man felix", `cat ${N.exp}`, `cat ${N.hab}`]);
       fila(L("hablemos", "let's talk"), ["./" + N.cont, L("diagnostico", "diagnose"), L("preguntar ¿qué hacés?", "ask what do you do?")]);
-      fila(L("ver", "see"), ["demo", L("proyectos", "projects"), "cv", "linkedin"]);
+      fila(L("ver", "see"), ["demo", L("proyectos", "projects"), "cv", "git log", "linkedin"]);
       fila("extras", [L("tema ambar", "theme amber"), L("idioma en", "lang es"), L("clima", "weather"), "history", "date"]);
       txt(L("también podés escribir una pregunta, como en un chat.", "you can also type a question, like in a chat."), "dim");
       out(`👀 ${L(`hay 3 secretos (encontraste ${hallados.length})`, `there are 3 secrets (you found ${hallados.length})`)} · ${f(L("pista", "hint"), L("pista", "hint"))}`, "dim");
@@ -405,7 +446,51 @@ ${SERVICIOS[idioma].map(([t]) => `       • ${esc(t)}`).join("\n")}
     proyectos() { return CMDS.ls([FS.N.proy]); },
     habilidades() { return CMDS.cat([FS.N.hab]); },
     contacto(args, id) { return contacto(id); },
-    cv() { return CMDS.open([idioma === "en" && D.contacto.cvEn ? "~/cv-en.pdf" : "~/cv.pdf"]); },
+    cv() {
+      // el CV es largo: queda a la vista desde el principio, no desde los botones del final
+      const eco = salida.lastElementChild;
+      const codigo = CMDS.cat(["~/cv.md"]);
+      if (eco) { verDesde = eco; }
+      return codigo;
+    },
+    async wget(args, id) {
+      const a = args.find(x => !x.startsWith("-"));
+      if (!a) { txt(L("uso: wget cv.pdf   (o wget cv-en.pdf)", "usage: wget cv.pdf   (or wget cv-en.pdf)"), "dim"); return 1; }
+      const r = resolver(a);
+      if (r.error) { txt(`wget: ${a}: ${L("no existe el archivo", "no such file")}`, "err"); return 1; }
+      if (!r.nodo.pdf) { txt(L("wget: por ahora solo se descargan los CV: cv.pdf y cv-en.pdf", "wget: for now only the CVs can be downloaded: cv.pdf and cv-en.pdf"), "warn"); return 1; }
+      const nombre = r.nodo.url.split("/").pop();
+      let kb = "";
+      try { const h = await fetch(r.nodo.url, { method: "HEAD" }); const n = +h.headers.get("content-length"); if (n) kb = `${Math.round(n / 1024)} KB`; } catch (e) {}
+      if (id !== corrida) return 130;
+      txt(`--${new Date().toLocaleTimeString("es-AR")}--  ${location.origin}${r.nodo.url}`, "dim");
+      txt(`${L("Guardando en", "Saving to")}: '${nombre}'`, "dim");
+      const barra = txt("", "acc");
+      for (let p = 0; p <= 100; p += 10) {
+        if (id !== corrida) return 130;
+        barra.textContent = `${nombre}  [${"█".repeat(p / 10)}${"░".repeat(10 - p / 10)}] ${String(p).padStart(3)}%  ${kb}`;
+        await sleep(80);
+      }
+      descargar(r.nodo.url, nombre);
+      txt(`✓ '${nombre}' ${L("guardado", "saved")}${kb ? ` (${kb})` : ""}`, "ok");
+    },
+    git(args) {
+      const sub = (args[0] || "").toLowerCase();
+      const C = { ...D.cv, ...((idioma === "en" && EN.cv) || {}) };
+      if (sub === "log") {
+        C.historial.forEach((h, i) => out(`<span class="acc">*</span> <span class="warn">${hashCorto(h.texto)}</span>${i ? "" : ` <span class="ok">(HEAD -> main)</span>`} <span class="dim">${esc(h.anio.padEnd(4))}</span> ${esc(h.tipo)}: ${esc(h.texto)}`));
+        return 0;
+      }
+      if (sub === "status") {
+        txt(L("En la rama main", "On branch main"));
+        txt(L("nada para commitear, el árbol de trabajo está limpio", "nothing to commit, working tree clean"));
+        out(`${L("(y disponible para proyectos:", "(and available for projects:")} ${f("./" + FS.N.cont, "./" + FS.N.cont, "ex")})`, "dim");
+        return 0;
+      }
+      if (!sub) { out(`${L("uso", "usage")}: ${f("git log", "git log")} · ${f("git status", "git status")}`, "dim"); return 1; }
+      out(`git: '${esc(sub)}' ${L("no es un comando de git. probá:", "is not a git command. try:")} ${f("git log", "git log")}`, "err");
+      return 1;
+    },
     linkedin() { return CMDS.open(["~/linkedin.url"]); },
 
     demo: (args, id) => (/^(extracto|statement|banco|bank)/i.test(args[0] || "") ? pasos(id, [
@@ -579,16 +664,16 @@ ${SERVICIOS[idioma].map(([t]) => `       • ${esc(t)}`).join("\n")}
   };
   const ALIAS = {
     ayuda: "help", "?": "help", limpiar: "clear", cls: "clear", abrir: "open", ver: "cat", logout: "exit", salir: "exit",
-    vi: "vim", nano: "vim", emacs: "vim", ask: "preguntar", theme: "tema", lang: "idioma", language: "idioma", weather: "clima",
+    vi: "vim", nano: "vim", emacs: "vim", descargar: "wget", download: "wget", resume: "cv", ask: "preguntar", theme: "tema", lang: "idioma", language: "idioma", weather: "clima",
     break: "romper", autopilot: "piloto", konami: "piloto", hint: "pista", pistas: "pista", "???": "misterio",
     services: "servicios", projects: "proyectos", skills: "habilidades", contact: "contacto",
     diagnose: "diagnostico", "diagnóstico": "diagnostico", "quien-soy": "whoami", quiensoy: "whoami",
   };
   const NOMBRES = {
     es: ["help", "ayuda", "ls", "cd", "pwd", "cat", "open", "clear", "whoami", "date", "uptime", "history", "man", "neofetch", "echo",
-      "demo", "diagnostico", "preguntar", "tema", "idioma", "clima", "pista", "servicios", "proyectos", "habilidades", "contacto", "cv", "linkedin", "ping", "exit"],
+      "demo", "diagnostico", "preguntar", "tema", "idioma", "clima", "pista", "servicios", "proyectos", "habilidades", "contacto", "cv", "wget", "git", "linkedin", "ping", "exit"],
     en: ["help", "ls", "cd", "pwd", "cat", "open", "clear", "whoami", "date", "uptime", "history", "man", "neofetch", "echo",
-      "demo", "diagnose", "ask", "theme", "lang", "weather", "hint", "services", "projects", "skills", "contact", "cv", "linkedin", "ping", "exit"],
+      "demo", "diagnose", "ask", "theme", "lang", "weather", "hint", "services", "projects", "skills", "contact", "cv", "wget", "git", "linkedin", "ping", "exit"],
   };
 
   /* ---------- tema (color de acento) ---------- */
@@ -703,6 +788,7 @@ ${SERVICIOS[idioma].map(([t]) => `       • ${esc(t)}`).join("\n")}
 
   /* ============================ EJECUTAR ============================ */
   let corrida = 0;
+  let verDesde = null; // si un comando lo marca, la pantalla queda en esa línea en vez de bajar al final
   const historial = [];
   let posHist = 0;
 
@@ -752,7 +838,7 @@ ${SERVICIOS[idioma].map(([t]) => `       • ${esc(t)}`).join("\n")}
       }
     } else if (!ultimo) erroresSeguidos = 0;
     actualizarPrompt();
-    bajar();
+    if (verDesde) { pantalla.scrollTop = verDesde.offsetTop - 8; verDesde = null; } else bajar();
   }
 
   /* ============================ ARRANQUE ============================ */
@@ -773,7 +859,7 @@ ${SERVICIOS[idioma].map(([t]) => `       • ${esc(t)}`).join("\n")}
     const N = FS.N;
     lista = lista || [
       { t: "help", cmd: "help" }, { t: "ls", cmd: "ls" }, { t: "cd ..", cmd: "cd .." },
-      { t: N.proy, cmd: `ls ${N.proy}` }, { t: "./" + N.cont, cmd: "./" + N.cont },
+      { t: N.proy, cmd: `ls ${N.proy}` }, { t: "cv", cmd: "cv" }, { t: "./" + N.cont, cmd: "./" + N.cont },
       { t: L("preguntar…", "ask…"), poner: L("preguntar ", "ask ") }, { t: "???", cmd: "???" },
     ];
     $(".atajos").innerHTML = lista.map(a => `<button type="button" ${a.resp ? `data-resp="${esc(a.resp)}"` : a.poner ? `data-poner="${esc(a.poner)}"` : `data-run="${esc(a.cmd)}"`}>${esc(a.t)}</button>`).join("");

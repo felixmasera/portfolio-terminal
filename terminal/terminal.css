@@ -102,6 +102,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .acciones { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 6px; }
 .acciones a, .acciones button { display: inline-flex; align-items: center; min-height: 44px; color: var(--acc); text-decoration: underline; text-underline-offset: 3px; }
 
+/* cv: etiqueta y lista alineadas (en el celular, una debajo de la otra) */
+.cvhab { display: grid; grid-template-columns: 16ch 1fr; gap: 0 8px; }
+
 /* bot */
 .bot b { color: var(--acc); font-weight: 700; }
 
@@ -146,5 +149,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .neo-logo { font-size: 12px; }
   .hab { grid-template-columns: 1fr auto; }
   .hab .barra-lv { grid-column: 1 / -1; grid-row: 2; }
+  .cvhab { grid-template-columns: 1fr; margin-bottom: 4px; }
 }
 @media (prefers-reduced-motion: reduce) { .logro-aviso { animation: none; } }

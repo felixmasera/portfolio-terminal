@@ -164,6 +164,32 @@ window.PORTFOLIO = {
     ]},
   ],
 
+  // CV que muestra la terminal con "cv" (el PDF se arma aparte desde cv/cv-es.html)
+  cv: {
+    titulo: "Automatización e IA: agentes y flujos con n8n",
+    idiomas: "Español (nativo) · Inglés (B2) · Portugués (básico)",
+    trabajos: [
+      { puesto: "Automatización de back office", lugar: "Masera y Asociados", periodo: "2023 – actualidad", detalle: "Extracción de datos de PDFs, reportes y alertas automáticas; motor de extracción bancaria en producción." },
+      { puesto: "Automatizaciones freelance (n8n · Apps Script · IA)", lugar: "Remoto", periodo: "2025 – actualidad", detalle: "Bots de Telegram en uso real (VinosAgrelo, Penny) y flujos n8n con Google Sheets y Gmail, con registro y alertas." },
+      { puesto: "Administrativo", lugar: "Masera y Asociados", periodo: "2013 – 2019" },
+    ],
+    formacion: [
+      "AI Automation — Soy Henry (en curso)",
+      "Python (52 h, top 10 del curso) y Ciberseguridad — Coderhouse",
+      "Tecnicatura en Diseño y Animación Digital — Universidad Siglo 21 (2018)",
+      "Bachiller Bilingüe — Colegio San Nicolás / Colegio Los Olivos, Mendoza",
+    ],
+    // "git log": la carrera como historial de commits (de lo más nuevo a lo más viejo)
+    historial: [
+      { anio: "hoy", tipo: "feat", texto: "agentes de IA con aprobación humana · template aprobado en la galería oficial de n8n" },
+      { anio: "2025", tipo: "feat", texto: "automatizaciones freelance: bots de Telegram en uso real y flujos n8n" },
+      { anio: "2025", tipo: "feat", texto: "motor de extracción bancaria en producción" },
+      { anio: "2023", tipo: "feat", texto: "automatización de back office en Masera y Asociados" },
+      { anio: "2018", tipo: "docs", texto: "tecnicatura en diseño y animación digital (Siglo 21)" },
+      { anio: "2013", tipo: "init", texto: "primer trabajo en back office (Masera y Asociados)" },
+    ],
+  },
+
   contacto: {
     email: "", // vacío = el mail no aparece en la página: los mensajes llegan por el formulario (Netlify Forms)
     github: "https://github.com/felixmasera",

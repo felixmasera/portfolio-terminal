@@ -76,4 +76,28 @@ window.PORTFOLIO_EN = {
       descripcion: "Recommends the experience that best fits each tourist, checks that the date is available and, once the booking is confirmed, prepares the WhatsApp and email messages.",
     },
   },
+  // CV en inglés para "cv" (mismo orden que cv en data.js)
+  cv: {
+    titulo: "Automation & AI: agents and n8n workflows",
+    idiomas: "Spanish (native) · English (B2) · Portuguese (basic)",
+    trabajos: [
+      { puesto: "Back-office automation", lugar: "Masera y Asociados", periodo: "2023 – present", detalle: "Data extraction from PDFs, automated reports and alerts; bank statement extraction engine in production." },
+      { puesto: "Freelance automation (n8n · Apps Script · AI)", lugar: "Remote", periodo: "2025 – present", detalle: "Telegram bots in real use (VinosAgrelo, Penny) and n8n workflows with Google Sheets and Gmail, with logging and alerts." },
+      { puesto: "Administrative assistant", lugar: "Masera y Asociados", periodo: "2013 – 2019" },
+    ],
+    formacion: [
+      "AI Automation — Soy Henry (in progress)",
+      "Python (52 h, top 10 of the class) and Cybersecurity — Coderhouse",
+      "Digital Design and Animation degree — Universidad Siglo 21 (2018)",
+      "Bilingual high school — Colegio San Nicolás / Colegio Los Olivos, Mendoza",
+    ],
+    historial: [
+      { anio: "now", tipo: "feat", texto: "AI agents with human approval · approved template in the official n8n gallery" },
+      { anio: "2025", tipo: "feat", texto: "freelance automation: Telegram bots in real use and n8n workflows" },
+      { anio: "2025", tipo: "feat", texto: "bank statement extraction engine in production" },
+      { anio: "2023", tipo: "feat", texto: "back-office automation at Masera y Asociados" },
+      { anio: "2018", tipo: "docs", texto: "digital design and animation degree (Siglo 21)" },
+      { anio: "2013", tipo: "init", texto: "first back-office job (Masera y Asociados)" },
+    ],
+  },
 };
