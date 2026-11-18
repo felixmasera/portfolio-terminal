@@ -1,0 +1,23 @@
+/* Estilo de los CV (se imprimen a PDF con cv/generar.mjs). A4, sobrio, fácil de leer por personas y por ATS. */
+@page { size: A4; margin: 11mm 14mm; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 8.9pt/1.3 "Inter", "Calibri", sans-serif; color: #1d2330; }
+a { color: inherit; text-decoration: none; }
+header { text-align: center; margin-bottom: 6pt; }
+h1 { margin: 0; font-size: 19pt; letter-spacing: 1.5pt; color: #1f3b63; }
+.titulo { margin: 2pt 0 4pt; font-size: 11.5pt; font-weight: 600; }
+.datos { margin: 0; font-size: 8.8pt; color: #3b4456; }
+.datos span + span::before { content: "  |  "; color: #9aa3b5; }
+h2 {
+  margin: 8pt 0 4pt; padding-bottom: 2pt; border-bottom: 1.2pt solid #1f3b63;
+  font-size: 10pt; letter-spacing: .8pt; text-transform: uppercase; color: #1f3b63;
+}
+p { margin: 0 0 4pt; }
+ul { margin: 0; padding-left: 12pt; }
+li { margin-bottom: 2pt; }
+.fila { display: grid; grid-template-columns: 27mm 1fr; gap: 0 6pt; margin-bottom: 1.5pt; }
+.fila b { color: #1f3b63; }
+.puesto { display: flex; justify-content: space-between; gap: 8pt; margin-top: 5pt; font-weight: 600; }
+.puesto span { font-weight: 400; color: #3b4456; white-space: nowrap; }
+.link { color: #1f3b63; }
+.nota { color: #3b4456; }

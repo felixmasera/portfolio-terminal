@@ -7,6 +7,8 @@ window.PORTFOLIO_EN = {
     "Away from the computer I'm into retro: I repair PlayStation 1 consoles and installed a GDEMU in my Dreamcast.",
   ],
   ubicacion: "Mendoza, Argentina",
+  disponibilidad: "4 h/day, Monday to Friday · Mendoza (UTC-3)",
+  destacado: "Approved template in the official n8n gallery: extracting transactions from bank statement PDFs into Google Sheets with Gemini",
   grupos: { "AUTOMATIZACIÓN": "AUTOMATION", "IA": "AI", "DATOS": "DATA", "CONFIABILIDAD": "RELIABILITY" },
   habilidades: {
     "Bots de Telegram": "Telegram bots",
@@ -23,7 +25,7 @@ window.PORTFOLIO_EN = {
     "Motor de extracción bancaria": {
       titulo: "Bank statement extraction engine",
       resumen: "In production: turns PDF bank statements from different banks into classified accounting entries.",
-      descripcion: "OCR plus one parser per bank. Each transaction is classified with a description→account dictionary that learns from corrections (fuzzy matching). Anything below 0.85 confidence goes to a human review sheet. Data is anonymized before any AI use, and balances are checked to reconcile. Version 3, still in testing, adds a summary of bank charges by category (taxes, fees, VAT, withholdings), a balanced journal entry proposal and reconciliation against the ledger with outstanding checks. It is in production for about 25 of the firm's ~100 companies, tested with 2025 and 2026 statements. 26 automated tests. Private project: the code is not published.",
+      descripcion: "OCR plus one parser per bank. Each transaction is classified with a description→account dictionary that learns from corrections (fuzzy matching). Anything below 0.85 confidence goes to a human review sheet. Data is anonymized before any AI use, and balances are checked to reconcile. Version 3, still in testing, adds a summary of bank charges by category (taxes, fees, VAT, withholdings), a balanced journal entry proposal and reconciliation against the ledger with outstanding checks. It runs in production in a real back office, processing statements for about 25 of ~100 companies, tested with 2025 and 2026 statements. 26 automated tests. The engine is private; a version built with n8n and Gemini is an approved template in the official n8n gallery.",
     },
     "Agente revisor de comprobantes": {
       titulo: "Payment receipt review agent",
@@ -42,8 +44,13 @@ window.PORTFOLIO_EN = {
     },
     "Agente Diario": {
       titulo: "Agente Diario",
-      resumen: "Free newsletter in Spanish: \"vibe code without breaking anything\".",
-      descripcion: "Tips so anyone, even non-programmers, can build safely with AI. An AI agent runs it end to end: it researches, writes, publishes every weekday and grows on X. As of 10/21/2026: 7 issues, 66.7% open rate on #7, 140+ posts on X and one reply with ~3,660 views. One of its n8n workflows is approved in the official gallery (n8n.io/workflows/21114). X account: x.com/AgenteDiario.",
+      resumen: "Spanish-language AI newsletter run end to end by an AI agent (October 2026).",
+      descripcion: "Daily Spanish-language newsletter about AI, agents and vibe coding, run end to end by an AI agent (research, writing, publishing and X) during October 2026. As of 10/21/2026: 7 issues, 66.7% open rate on #7 and 140+ posts on X.",
+    },
+    "VinosAgrelo": {
+      titulo: "VinosAgrelo",
+      resumen: "Sales, expenses, stock and cash for a wine business, from Telegram to Google Sheets.",
+      descripcion: "Telegram bot for a wine business, in real use. Button menu or free text; every sale, expense or consignment updates a Google Sheet (sales, stock, debts, cash, summary) through Apps Script, and can be undone.",
     },
     "Agente investigador multiagente": {
       titulo: "Multi-agent research agent",

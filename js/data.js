@@ -1,13 +1,20 @@
 /* =========================================================
    DATOS DE FELIX — editá solo este archivo.
-   Todo lo que aparece dentro del tele sale de acá.
+   Todo lo que muestra la terminal (y lo que sabe Monstruito) sale de acá.
    ========================================================= */
 window.PORTFOLIO = {
   nombre: "Felix Masera",
   iniciales: "FM",
   rol: "Automatización e IA",
   ubicacion: "Mendoza, AR",
-  disponible: true, // muestra "DISPONIBLE PARA PROYECTOS"
+  disponible: true, // muestra "disponible para proyectos"
+  disponibilidad: "4 h por día, lunes a viernes · Mendoza (UTC-3)",
+  // se destaca en neofetch
+  destacado: {
+    texto: "Template aprobado en la galería oficial de n8n: extracción de transacciones de PDFs bancarios a Google Sheets con Gemini",
+    url: "https://n8n.io/workflows/21114",
+    perfil: "https://n8n.io/creators/agentediario",
+  },
   pantallaInicio: true, // pantalla "PRESS START" al entrar (activa el sonido). false = entrar directo al cuarto
   nene: false, // true = el nene leyendo en el puf (y jugando al prender la consola). false = cuarto vacío
 
@@ -22,8 +29,8 @@ window.PORTFOLIO = {
 
   // Se muestra en PERFIL como "QUEST LOG"
   experiencia: [
-    { puesto: "Automatización de procesos", lugar: "Estudio contable", periodo: "Hoy", detalle: "Motor de extracción bancaria, facturas emitidas por rubro descargadas de AFIP/ARCA cada mes, asiento de reclasificación importable en Tango y calendario impositivo con validación humana." },
-    { puesto: "Automatización freelance", lugar: "Fiverr · Workana · Upwork", periodo: "2025 — hoy", detalle: "Bots de Telegram y WhatsApp y flujos en n8n y Apps Script a medida. Ej.: bot de vinos (ventas, gastos y stock en Sheets) y demo de alertas de vencimientos impositivos (Sheet + Gmail + log). USD 20/h." },
+    { puesto: "Automatización de back office", lugar: "Empresa real", periodo: "Hoy", detalle: "Extracción de datos de PDFs, reportes y alertas automáticas, y el motor de extracción bancaria en producción." },
+    { puesto: "Automatización freelance", lugar: "Fiverr · Workana · Upwork", periodo: "2025 — hoy", detalle: "Bots de Telegram y WhatsApp y flujos en n8n y Apps Script a medida. Ej.: bot de vinos (ventas, gastos y stock en Sheets) y demo de alertas de vencimientos impositivos (Sheet + Gmail + log)." },
     { puesto: "AI Automation", lugar: "Soy Henry", periodo: "En curso", detalle: "Formación en automatización con inteligencia artificial." },
     { puesto: "Python", lugar: "Coderhouse", periodo: "2023", detalle: "Curso de 52 horas (13 semanas). Top 10 del curso." },
     { puesto: "Ciberseguridad", lugar: "Coderhouse", periodo: "2022", detalle: "Curso de 30 horas (8 semanas), certificado por Delta Protect." },
@@ -34,10 +41,10 @@ window.PORTFOLIO = {
       titulo: "Motor de extracción bancaria",
       anio: "2025",
       resumen: "En producción: convierte extractos bancarios en PDF de distintos bancos en asientos clasificados.",
-      descripcion: "OCR y un parser por banco. Cada movimiento se clasifica con un diccionario concepto→cuenta que aprende de las correcciones (fuzzy matching). Lo que queda debajo de 0,85 de confianza va a una hoja de revisión humana. Los datos se anonimizan antes de cualquier uso de IA y se controla que cierren los saldos. La v3, todavía en pruebas, suma un resumen de gastos bancarios por categoría (imp. a los débitos y créditos, comisiones, IVA, percepciones, IIBB, SIRCREB), una propuesta de asiento balanceado y la conciliación contra el mayor con cheques pendientes. Está en producción y corre para unas 25 de las ~100 empresas del estudio; probado con extractos de 2025 y 2026. 26 tests automatizados. Es un desarrollo privado: el código no se publica.",
+      descripcion: "OCR y un parser por banco. Cada movimiento se clasifica con un diccionario concepto→cuenta que aprende de las correcciones (fuzzy matching). Lo que queda debajo de 0,85 de confianza va a una hoja de revisión humana. Los datos se anonimizan antes de cualquier uso de IA y se controla que cierren los saldos. La v3, todavía en pruebas, suma un resumen de gastos bancarios por categoría (imp. a los débitos y créditos, comisiones, IVA, percepciones, IIBB, SIRCREB), una propuesta de asiento balanceado y la conciliación contra el mayor con cheques pendientes. Está en producción en un back office real y procesa los extractos de unas 25 de ~100 empresas; probado con extractos de 2025 y 2026. 26 tests automatizados. El motor es privado; una versión con n8n y Gemini está aprobada como template en la galería oficial de n8n.",
       tech: ["Python", "OCR", "rapidfuzz", "Excel", "pytest"],
       demo: "",
-      codigo: "",
+      codigo: "https://n8n.io/workflows/21114",
       imagen: "",
     },
     {
@@ -62,6 +69,16 @@ window.PORTFOLIO = {
       imagenes: ["assets/penny-1.webp", "assets/penny-2.webp"], // varias fotos: se pasan con las flechas
     },
     {
+      titulo: "VinosAgrelo",
+      anio: "",
+      resumen: "Ventas, gastos, stock y caja de un negocio de vinos, desde Telegram a Google Sheets.",
+      descripcion: "Bot de Telegram para un negocio de vinos, en uso real. Menú con botones o texto libre; cada venta, gasto o consignación actualiza una Google Sheet (ventas, stock, deudas, caja, resumen) con Apps Script, y se puede deshacer.",
+      tech: ["Telegram", "Google Sheets", "Apps Script"],
+      demo: "",
+      codigo: "",
+      imagen: "",
+    },
+    {
       titulo: "Bot de WhatsApp para peluquería",
       anio: "2026",
       resumen: "Demo: saca turnos por especialista desde WhatsApp.",
@@ -74,11 +91,15 @@ window.PORTFOLIO = {
     {
       titulo: "Agente Diario",
       anio: "2026",
-      resumen: "Newsletter gratis en español: \"vibecodeá sin romper nada\".",
-      descripcion: "Tips para que cualquiera, aunque no programe, construya con IA de forma segura. Lo opera un agente de IA de punta a punta: investiga, redacta, publica cada día hábil y crece en X. Al 21/10/2026: 7 ediciones, 66,7% de apertura en la #7, más de 140 posts en X y una respuesta con ~3.660 vistas. Uno de sus flujos de n8n está aprobado en la galería oficial (n8n.io/workflows/21114). Cuenta en X: x.com/AgenteDiario.",
+      resumen: "Newsletter en español sobre IA que operó un agente de IA de punta a punta (octubre de 2026).",
+      descripcion: "Newsletter diario en español sobre IA, agentes y vibecoding, que operó un agente de IA de punta a punta (investigación, redacción, publicación y X) durante octubre de 2026. Al 21/10/2026: 7 ediciones, 66,7% de apertura en la #7 y más de 140 posts en X.",
       tech: ["beehiiv", "n8n", "X", "Gumroad", "Agentes de IA"],
       demo: "https://agentediario.beehiiv.com",
-      codigo: "https://n8n.io/workflows/21114",
+      codigo: "",
+      links: [ // links extra que muestra la terminal
+        { texto: "x.com/AgenteDiario", url: "https://x.com/AgenteDiario" },
+        { texto: "agentediario.gumroad.com", url: "https://agentediario.gumroad.com" },
+      ],
       imagen: "",
     },
     {
@@ -128,13 +149,13 @@ window.PORTFOLIO = {
       { nombre: "Claude / APIs de IA", nivel: 80 },
       { nombre: "Prompts", nivel: 80 },
       { nombre: "RAG", nivel: 60 },
-      { nombre: "Multiagente", nivel: 70 },
+      { nombre: "Multiagente", nivel: 50 },
     ]},
     { grupo: "DATOS", items: [
       { nombre: "Python", nivel: 55 },
       { nombre: "Google Sheets / Excel", nivel: 75 },
       { nombre: "OCR", nivel: 50 },
-      { nombre: "Airtable", nivel: 70 },
+      { nombre: "Airtable", nivel: 40 },
       { nombre: "Extracción de PDFs", nivel: 80 },
     ]},
     { grupo: "CONFIABILIDAD", items: [
@@ -145,9 +166,10 @@ window.PORTFOLIO = {
 
   contacto: {
     email: "", // vacío = el mail no aparece en la página: los mensajes llegan por el formulario (Netlify Forms)
-    github: "", // vacío = no se muestra
+    github: "https://github.com/felixmasera",
     linkedin: "https://www.linkedin.com/in/felix-masera-5a8928152",
     cv: "assets/CV_Felix_Masera_ES.pdf",
+    cvEn: "assets/CV_Felix_Masera_EN.pdf", // CV corto en inglés
   },
   // Fiverr: https://www.fiverr.com/felixmasera (contacto no tiene campo propio; va en el texto de la pizza)
 

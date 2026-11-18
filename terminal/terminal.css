@@ -35,7 +35,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   box-shadow: 0 30px 80px rgba(0, 0, 0, .6), 0 0 0 1px rgba(255, 255, 255, .02);
 }
 .barra {
-  position: relative; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px;
+  position: relative; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 12px;
   background: var(--bar); border-bottom: 1px solid var(--line); font-size: 13px; color: var(--dim);
 }
 .luces { display: flex; gap: 8px; }
@@ -47,6 +47,16 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   margin-left: auto; flex: none; min-height: 44px; padding: 0 6px; font-size: 13px; color: var(--dim); white-space: nowrap;
 }
 .logros:hover { color: var(--acc); }
+.idiomas { display: flex; flex: none; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.idiomas button { min-width: 44px; min-height: 44px; padding: 0 8px; font-size: 13px; color: var(--dim); }
+.idiomas button[aria-pressed="true"] { background: var(--acc-soft); color: var(--acc); }
+.escribime {
+  flex: none; min-height: 44px; padding: 0 12px; border-radius: 6px; font-size: 13px; font-weight: 700;
+  color: var(--bg); background: var(--acc);
+}
+.escribime:hover { filter: brightness(1.15); }
+.destacado { margin-top: 6px; max-width: 62ch; }
+.destacado a { color: var(--ink); text-decoration-color: var(--acc); text-underline-offset: 3px; }
 
 /* ---- la sesión ---- */
 .pantalla { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 18px 18px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
@@ -128,7 +138,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @media (max-width: 700px) {
   body { padding: 0; place-items: stretch; font-size: 13px; }
   .ventana { width: 100%; height: 100vh; height: 100dvh; border: 0; border-radius: 0; }
-  .titulo { position: static; transform: none; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .titulo, .luces { display: none; }
+  .barra { gap: 8px; padding: 0 10px; }
+  .logros { margin-left: 0; padding: 0 2px; }
+  .idiomas { margin-left: auto; }
   .pantalla { padding: 12px 14px 14px; }
   .neo-logo { font-size: 12px; }
   .hab { grid-template-columns: 1fr auto; }

@@ -15,7 +15,7 @@ Publicado en https://felixmasera-portfolio.netlify.app
 | `terminal/terminal.css` | Aspecto de la ventana de terminal. |
 | `terminal/en.js` | Textos en inglés (`lang en`). Si agregás un proyecto, sumá su traducción acá. |
 | `js/data.js` | **Tus datos**: presentación, proyectos, habilidades, contacto. Editá este archivo. |
-| `assets/CV_Felix_Masera_ES.pdf` | El CV que abre `cv` (sin teléfono ni mail). |
+| `assets/CV_Felix_Masera_ES.pdf` y `_EN.pdf` | Los CV que abre `cv` (según el idioma), sin teléfono ni mail. Se generan con `node cv/generar.mjs` desde `cv/cv-es.html` y `cv/cv-en.html`. |
 | `og-image.png` | Imagen al compartir el link (1200×630). |
 | `netlify/functions/chat.mjs` | Monstruito (`preguntar`): Claude Haiku con límite diario. |
 

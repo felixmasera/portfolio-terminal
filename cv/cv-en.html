@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CV Felix Masera — Automation &amp; AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cv.css">
+</head>
+<body>
+<!-- Short English CV published on the site (assets/CV_Felix_Masera_EN.pdf). No phone or email: contact goes through the portfolio. -->
+<header>
+  <h1>FELIX MASERA</h1>
+  <p class="titulo">Automation &amp; AI: agents and n8n workflows</p>
+  <p class="datos"><span>Mendoza, Argentina (UTC-3)</span><span>Remote · 4 h/day, Monday to Friday</span></p>
+  <p class="datos"><span><a class="link" href="https://felixmasera-portfolio.netlify.app">felixmasera-portfolio.netlify.app</a></span><span><a class="link" href="https://www.linkedin.com/in/felix-masera-5a8928152">linkedin.com/in/felix-masera-5a8928152</a></span><span><a class="link" href="https://github.com/felixmasera">github.com/felixmasera</a></span></p>
+</header>
+
+<h2>Summary</h2>
+<p>I automate back-office processes at a real company (data extraction from PDFs, reports, alerts) and, since 2025, I build freelance automations: AI agents with human approval, Telegram and WhatsApp bots, and n8n and Apps Script workflows. Nothing runs without human validation, everything is tested on copies, and data is anonymized before going through AI.</p>
+
+<h2>Skills</h2>
+<div class="fila"><b>Automation</b><span>n8n · Google Apps Script · REST APIs · Webhooks · Python</span></div>
+<div class="fila"><b>Applied AI</b><span>Claude · OpenAI API · Gemini · AI agents (tool use) · RAG · Multi-agent</span></div>
+<div class="fila"><b>Data</b><span>Google Sheets · Excel · PDF extraction and OCR · Airtable · PostgreSQL</span></div>
+<div class="fila"><b>Reliability</b><span>Human approval with timeouts · Error handling and alerts · Logging · Tests (pytest)</span></div>
+<div class="fila"><b>Languages</b><span>Spanish (native) · English (B2)</span></div>
+
+<h2>Selected projects</h2>
+<ul>
+  <li><b>Payment receipt review agent</b> (n8n + Claude) — <a class="link" href="https://github.com/felixmasera/n8n-payment-receipt-agent">github.com/felixmasera/n8n-payment-receipt-agent</a>: reads each receipt, matches it against expected payments in Google Sheets, asks for approval on Telegram with a time limit (NO RESPONSE if nobody answers), logs everything and reports errors on Telegram.</li>
+  <li><b>Approved template in the official n8n gallery</b> — <a class="link" href="https://n8n.io/workflows/21114">n8n.io/workflows/21114</a>: extracting transactions from bank statement PDFs into Google Sheets with Gemini.</li>
+  <li><b>Bank statement extraction engine</b> (Python, in production): turns PDF statements from different banks into classified entries and learns from every correction; runs for about 25 of ~100 companies. 26 automated tests.</li>
+  <li><b>Winery booking agent</b>: recommends the best-fitting experience, checks the date and, once confirmed, prepares the WhatsApp and email messages.</li>
+  <li><b>Research agent and multi-agent orchestrator</b> (n8n): researches a business on the web, returns a profile and saves it to Sheets; also works as a sub-agent.</li>
+  <li><b>Help desk classifier with RAG</b> (n8n): answers from a knowledge base in Google Sheets or escalates to a person, logging every case.</li>
+  <li><b>VinosAgrelo</b> (Telegram bot, in real use): sales, expenses and consignments update a Google Sheet through Apps Script, with undo.</li>
+</ul>
+
+<h2>Experience</h2>
+<div class="puesto">Back-office automation · Masera y Asociados <span>2023 – present · Mendoza</span></div>
+<div class="puesto">Freelance automation (n8n · Apps Script · AI) <span>2025 – present · Remote</span></div>
+
+<h2>Education</h2>
+<p>AI Automation — Soy Henry (in progress) · Python and Cybersecurity — Coderhouse · Digital Design and Animation degree — Universidad Siglo 21 (2018)</p>
+</body>
+</html>

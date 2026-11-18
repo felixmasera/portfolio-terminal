@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>CV Felix Masera — Automatización e IA</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cv.css">
+</head>
+<body>
+<!-- CV publicado en el sitio (assets/CV_Felix_Masera_ES.pdf). Sin teléfono ni mail: el contacto es por el portfolio. -->
+<header>
+  <h1>FELIX MASERA</h1>
+  <p class="titulo">Automatización e IA: agentes y flujos con n8n</p>
+  <p class="datos"><span>Luján de Cuyo, Mendoza, Argentina (UTC-3)</span><span>Remoto · 4 h por día, lunes a viernes</span><span>Monotributista (emito factura)</span></p>
+  <p class="datos"><span><a class="link" href="https://felixmasera-portfolio.netlify.app">felixmasera-portfolio.netlify.app</a></span><span><a class="link" href="https://www.linkedin.com/in/felix-masera-5a8928152">linkedin.com/in/felix-masera-5a8928152</a></span><span><a class="link" href="https://github.com/felixmasera">github.com/felixmasera</a></span></p>
+</header>
+
+<h2>Perfil</h2>
+<p>Automatizo procesos de back office en una empresa real (extracción de datos de PDFs, reportes, alertas) y, desde 2025, hago automatizaciones freelance: agentes de IA con aprobación humana, bots de Telegram y WhatsApp, y flujos con n8n y Apps Script. Diseño la solución, la armo, la pruebo sobre copias y la pongo en marcha: nada se ejecuta sin validación humana y los datos se anonimizan antes de pasar por IA.</p>
+
+<h2>Habilidades</h2>
+<div class="fila"><b>Automatización</b><span>n8n · Google Apps Script · APIs REST · Webhooks · Cloudflare Workers · Python</span></div>
+<div class="fila"><b>IA aplicada</b><span>Claude · OpenAI API · Gemini · Agentes de IA (tool use) · RAG · Multiagente · Prompts</span></div>
+<div class="fila"><b>Datos</b><span>Google Sheets · Excel avanzado · Extracción de PDFs y OCR · Airtable · Supabase · PostgreSQL</span></div>
+<div class="fila"><b>Mensajería</b><span>Telegram Bot API · Bots de WhatsApp · Gmail · Google Calendar</span></div>
+<div class="fila"><b>Confiabilidad</b><span>Aprobación humana con tiempo límite · Manejo de errores y alertas · Registro en Sheets · Tests (pytest)</span></div>
+<div class="fila"><b>Otros</b><span>FastAPI · Git / GitHub</span></div>
+<div class="fila"><b>Idiomas</b><span>Español (nativo) · Inglés (B2) · Portugués (básico)</span></div>
+
+<h2>Proyectos destacados</h2>
+<ul>
+  <li><b>Agente revisor de comprobantes</b> (n8n + Claude) — <a class="link" href="https://github.com/felixmasera/n8n-payment-receipt-agent">github.com/felixmasera/n8n-payment-receipt-agent</a>: lee cada comprobante, lo cruza con los pagos esperados en Google Sheets, pide aprobación por Telegram con tiempo límite (SIN RESPUESTA si nadie contesta), registra todo y avisa los errores por Telegram.</li>
+  <li><b>Template aprobado en la galería oficial de n8n</b> — <a class="link" href="https://n8n.io/workflows/21114">n8n.io/workflows/21114</a>: extracción de transacciones de PDFs bancarios a Google Sheets con Gemini.</li>
+  <li><b>Motor de extracción bancaria</b> (Python, en producción): convierte extractos en PDF de distintos bancos en asientos clasificados y aprende de cada corrección; lo dudoso va a revisión humana. Corre para unas 25 de ~100 empresas. 26 tests automatizados. Privado.</li>
+  <li><b>Agente de reservas para una bodega</b>: recomienda la experiencia que mejor encaja con cada turista, verifica la fecha y, tras la confirmación, prepara los mensajes de WhatsApp y email.</li>
+  <li><b>Agente investigador y orquestador multiagente</b> (n8n): investiga un negocio en la web, devuelve un perfil y lo guarda en Sheets; también funciona como subagente.</li>
+  <li><b>Clasificador de mesa de ayuda con RAG</b> (n8n): responde desde una base de conocimiento en Google Sheets o escala a una persona, y registra cada caso.</li>
+  <li><b>VinosAgrelo</b> (bot de Telegram, en uso real): menú con botones o texto libre; cada venta, gasto o consignación actualiza una Google Sheet (ventas, stock, deudas, caja, resumen) con Apps Script, y se puede deshacer.</li>
+  <li><b>Penny</b> (web app + bot de Telegram, en uso real): registra gastos desde texto o la foto de un ticket en Google Sheets y muestra la cartera de IOL en vivo.</li>
+  <li><b>Agente Diario</b>: newsletter diario en español sobre IA, agentes y vibecoding que operó un agente de IA de punta a punta durante octubre de 2026. Al 21/10/2026: 7 ediciones, 66,7% de apertura en la #7 y más de 140 posts en X.</li>
+  <li><b>Otros</b>: bot de WhatsApp para una peluquería (demo, turnos en Google Calendar); TabSnooze, extensión publicada en la Chrome Web Store.</li>
+</ul>
+
+<h2>Experiencia</h2>
+<div class="puesto">Automatización de back office · Masera y Asociados <span>2023 – actualidad · Mendoza</span></div>
+<ul>
+  <li>Extracción de datos de PDFs, reportes y alertas automáticas con Python, Google Sheets y Apps Script, reemplazando carga manual.</li>
+  <li>Motor de extracción bancaria en producción (ver proyectos), con revisión humana de lo dudoso y control de saldos.</li>
+</ul>
+<div class="puesto">Automatizaciones freelance (n8n · Apps Script · IA) <span>2025 – actualidad · Remoto</span></div>
+<ul>
+  <li>Bots de Telegram en uso real (VinosAgrelo, Penny) y flujos n8n con Google Sheets y Gmail, con registro y alertas.</li>
+</ul>
+<div class="puesto">Encargado de caja / Atención al cliente · P&amp;G Fintech <span>2020 – 2022 · Mendoza</span></div>
+<div class="puesto">Administrativo · Masera y Asociados <span>2013 – 2019 · Mendoza</span></div>
+<div class="puesto">Cajero · Rapipago, Terrazas Urban Mall <span>2013 · Mendoza</span></div>
+
+<h2>Formación</h2>
+<p>AI Automation — Soy Henry (en curso) · Python (52 h, top 10 del curso) y Ciberseguridad — Coderhouse · Tecnicatura en Diseño y Animación Digital — Universidad Siglo 21 (2018) · Bachiller Bilingüe — Colegio San Nicolás / Colegio Los Olivos, Mendoza</p>
+</body>
+</html>

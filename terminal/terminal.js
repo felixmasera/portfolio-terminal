@@ -51,7 +51,7 @@
     ],
   };
   const ORDEN = ["Agente revisor de comprobantes", "Agente de reservas para una bodega", "Agente investigador multiagente",
-    "Clasificador de mesa de ayuda con RAG", "Motor de extracción bancaria", "Penny", "Bot de WhatsApp para peluquería", "Agente Diario"];
+    "Clasificador de mesa de ayuda con RAG", "Motor de extracción bancaria", "Penny", "VinosAgrelo", "Bot de WhatsApp para peluquería", "Agente Diario"];
   const posicion = (p) => (ORDEN.indexOf(p.titulo) + 1 || ORDEN.length + 1);
   const PROYECTOS = [...D.proyectos].sort((a, b) => posicion(a) - posicion(b));
   const proyectoT = (p) => ({ ...p, ...((idioma === "en" && EN.proyectos && EN.proyectos[p.titulo]) || {}) });
@@ -90,8 +90,9 @@
     const vivo = EN_VIVO.proyectos[orig.titulo];
     const acciones = [
       vivo && `<button type="button" data-run="${esc(vivo)}">▶ ${L("probalo", "try it")}: ${esc(vivo)}</button>`,
-      p.demo && `<a href="${esc(p.demo)}" target="_blank" rel="noopener">→ demo</a>`,
-      p.codigo && `<a href="${esc(p.codigo)}" target="_blank" rel="noopener">&lt;/&gt; ${L("código", "code")}</a>`,
+      p.demo && `<a href="${esc(p.demo)}" target="_blank" rel="noopener">→ ${esc(p.demo.replace(/^https?:\/\//, ""))}</a>`,
+      p.codigo && `<a href="${esc(p.codigo)}" target="_blank" rel="noopener">&lt;/&gt; ${/n8n\.io\/workflows/.test(p.codigo) ? L("template de n8n", "n8n template") : L("código", "code")}</a>`,
+      ...(orig.links || []).map(k => `<a href="${esc(k.url)}" target="_blank" rel="noopener">→ ${esc(k.texto)}</a>`),
     ].filter(Boolean);
     if (acciones.length) out(acciones.join(""), "acciones", "div");
   }
@@ -132,6 +133,7 @@ curl -X POST /  -d form-name=contacto  -d nombre="$nombre"  -d email="$mail"  -d
       ".secretos": { tipo: "archivo", ver: verSecretos },
     };
     if (D.contacto.cv) hijos["cv.pdf"] = { tipo: "enlace", url: "/" + D.contacto.cv, pdf: true };
+    if (D.contacto.cvEn) hijos["cv-en.pdf"] = { tipo: "enlace", url: "/" + D.contacto.cvEn, pdf: true };
     if (D.contacto.linkedin) hijos["linkedin.url"] = { tipo: "enlace", url: D.contacto.linkedin };
     if (D.contacto.github) hijos["github.url"] = { tipo: "enlace", url: D.contacto.github };
     return { raiz: { tipo: "dir", hijos }, N };
@@ -239,6 +241,17 @@ curl -X POST /  -d form-name=contacto  -d nombre="$nombre"  -d email="$mail"  -d
     logro.t = setTimeout(() => { aviso.hidden = true; }, 3500);
   }
   $(".logros").addEventListener("click", () => ejecutar(L("pista", "hint")));
+  function pintarBarra() {
+    $$(".idiomas button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === idioma));
+    $(".escribime").textContent = L("✉ Escribime", "✉ Contact me");
+  }
+  $$(".idiomas button").forEach(b => b.addEventListener("click", () => {
+    if (b.dataset.lang !== idioma) ejecutar(b.dataset.lang === "en" ? "idioma en" : "lang es");
+  }));
+  $(".escribime").addEventListener("click", () => {
+    ejecutar("./" + FS.N.cont);
+    setTimeout(() => input.focus({ preventScroll: true }), 50); // acá sí abre el teclado: la persona quiere escribir
+  });
 
   /* ============================ COMANDOS ============================ */
   const chat = [];
@@ -358,6 +371,8 @@ ${SERVICIOS[idioma].map(([t]) => `       • ${esc(t)}`).join("\n")}
         ${dato("Stack", "n8n · Claude · Python · Apps Script · Google Sheets")}
         ${dato("Bots", "WhatsApp · Telegram")}
         ${dato(L("Estado", "Status"), D.disponible ? `<span class="ok">●</span> ${L("disponible para proyectos", "available for projects")}` : L("agenda llena", "fully booked"))}
+        ${D.disponibilidad ? dato(L("Horario", "Hours"), esc(L(D.disponibilidad, EN.disponibilidad || D.disponibilidad))) : ""}
+        ${D.destacado ? `<p class="destacado">★ <a href="${esc(D.destacado.url)}" target="_blank" rel="noopener">${esc(L(D.destacado.texto, EN.destacado || D.destacado.texto))}</a>${D.destacado.perfil ? ` · <a href="${esc(D.destacado.perfil)}" target="_blank" rel="noopener">${L("perfil de creador", "creator profile")}</a>` : ""}</p>` : ""}
         <div class="neo-colores" aria-hidden="true">${colores.map(c => `<i style="background:${c}"></i>`).join("")}</div>
       </div>`, "neo", "div");
     },
@@ -381,21 +396,21 @@ ${SERVICIOS[idioma].map(([t]) => `       • ${esc(t)}`).join("\n")}
     proyectos() { return CMDS.ls([FS.N.proy]); },
     habilidades() { return CMDS.cat([FS.N.hab]); },
     contacto(args, id) { return contacto(id); },
-    cv() { return CMDS.open(["~/cv.pdf"]); },
+    cv() { return CMDS.open([idioma === "en" && D.contacto.cvEn ? "~/cv-en.pdf" : "~/cv.pdf"]); },
     linkedin() { return CMDS.open(["~/linkedin.url"]); },
 
     demo: (args, id) => (/^(extracto|statement|banco|bank)/i.test(args[0] || "") ? pasos(id, [
       [L("▶ demo: extracto bancario → Excel  (simulación con datos de ejemplo)", "▶ demo: bank statement → Excel  (simulation with sample data)"), "b", 600],
-      [L("  leyendo extracto_ejemplo.pdf… ✓ 142 movimientos", "  reading sample_statement.pdf… ✓ 142 transactions"), "acc", 700],
-      [L("  clasificando con el diccionario… ✓ 139 con confianza alta", "  classifying with the dictionary… ✓ 139 high confidence"), "acc", 700],
-      [L("  3 dudosos → hoja de revisión humana", "  3 uncertain → human review sheet"), "warn", 600],
+      [L("  leyendo extracto_ejemplo.pdf… ✓ movimientos extraídos", "  reading sample_statement.pdf… ✓ transactions extracted"), "acc", 700],
+      [L("  clasificando con el diccionario… ✓", "  classifying with the dictionary… ✓"), "acc", 700],
+      [L("  los de baja confianza → hoja de revisión humana", "  low-confidence ones → human review sheet"), "warn", 600],
       [L("  controlando que cierren los saldos… ✓", "  checking that balances reconcile… ✓"), "acc", 600],
       [L("✓ Excel listo", "✓ Excel ready"), "ok", 400],
       [L("→ el caso real: cat proyectos/motor-de-extraccion-bancaria.md", "→ the real case: cat projects/bank-statement-extraction-engine.md"), "dim", 0],
     ]) : pasos(id, [
       [L("▶ demo: agente revisor de comprobantes  (simulación con datos de ejemplo)", "▶ demo: payment receipt review agent  (simulation with sample data)"), "b", 600],
       [L("  leyendo comprobante_ejemplo.pdf con IA… ✓ monto, fecha y emisor", "  reading sample_receipt.pdf with AI… ✓ amount, date and sender"), "acc", 800],
-      [L("  buscando en los pagos esperados (Google Sheets)… ✓ coincide con 1 pago", "  looking it up in expected payments (Google Sheets)… ✓ matches 1 payment"), "acc", 800],
+      [L("  buscando en los pagos esperados (Google Sheets)… ✓ coincide con un pago", "  looking it up in expected payments (Google Sheets)… ✓ matches a payment"), "acc", 800],
       [L("  decisión del agente: aprobar · pidiendo OK por Telegram…", "  agent decision: approve · asking for OK on Telegram…"), "warn", 1000],
       [L("  ✓ una persona aprobó (si nadie contesta a tiempo: SIN RESPUESTA)", "  ✓ a person approved (if nobody answers in time: NO RESPONSE)"), "ok", 700],
       [L("  registrado en Sheets ✓ · sin errores, sin alertas", "  logged in Sheets ✓ · no errors, no alerts"), "acc", 600],
@@ -477,6 +492,7 @@ ${SERVICIOS[idioma].map(([t]) => `       • ${esc(t)}`).join("\n")}
       document.documentElement.lang = idioma;
       pintarAtajos();
       pintarLogros();
+      pintarBarra();
       arranque();
     },
 
@@ -837,6 +853,7 @@ ${SERVICIOS[idioma].map(([t]) => `       • ${esc(t)}`).join("\n")}
   document.documentElement.lang = idioma;
   pintarAtajos();
   pintarLogros();
+  pintarBarra();
   arranque();
   if (!esTactil) input.focus({ preventScroll: true });
 })();
