@@ -66,4 +66,8 @@ Los contadores se guardan en Netlify Blobs (`chat-limites`) con la IP cifrada.
 - Botón fijo abajo a la derecha (✉) y "Hablemos" en **VER SERVICIOS** (también en `/#servicios`) abren un formulario de contacto.
   Va por **Netlify Forms**: el mensaje llega al mail que configures en Netlify (Forms → notificaciones) y tu dirección no aparece en la página.
   Requiere tener activada la detección de formularios del sitio en Netlify.
-- Vista previa al compartir el link: `og-image.png` (1200×630) y las etiquetas `og:`/`twitter:` del `<head>`.
+- Vista previa al compartir el link: `og-image.png` (1200×630) y las etiquetas `og:`/`twitter:` del `<head>`.
+
+## Versión terminal
+En `/terminal/` hay una segunda versión del portfolio: una sesión de terminal (zsh) con archivos (`ls`, `cd`, `cat`), `./contacto.sh`, demos y secretos.
+Usa los mismos datos de `js/data.js`; el inglés está en `terminal/en.js`. El comando `cuarto` vuelve a esta versión retro.

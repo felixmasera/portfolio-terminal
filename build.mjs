@@ -2,7 +2,7 @@
 // (zips, README, package.json, node_modules, etc.).
 import { cpSync, rmSync, mkdirSync } from "node:fs";
 
-const INCLUDE = ["index.html", "css", "js", "assets", "og-image.png", "robots.txt", "sitemap.xml"];
+const INCLUDE = ["index.html", "css", "js", "assets", "terminal", "og-image.png", "robots.txt", "sitemap.xml"];
 
 rmSync("dist", { recursive: true, force: true });
 mkdirSync("dist");

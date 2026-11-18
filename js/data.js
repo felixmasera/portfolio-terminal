@@ -15,7 +15,7 @@ window.PORTFOLIO = {
   avatar: "",
 
   bio: [
-    "Hola, soy Felix. Automatizo procesos en un estudio contable y, desde 2025, hago automatizaciones freelance: bots de Telegram y WhatsApp, flujos con n8n y Apps Script, y herramientas en Python.",
+    "Hola, soy Felix. Automatizo procesos de back office en una empresa real (extracción de datos de PDFs, reportes, alertas) y, desde 2025, hago automatizaciones freelance: bots de Telegram y WhatsApp, flujos con n8n y Apps Script, y herramientas en Python.",
     "Construyo con ayuda de IA (Claude): yo diseño la solución, la armo, la pruebo y la pongo en marcha. Nada se presenta ni se paga sin validación humana, todo se prueba sobre copias y los datos se anonimizan antes de pasar por IA.",
     "Fuera de la compu soy retro: reparo PlayStation 1 y le instalé un GDEMU a mi Dreamcast.",
   ],
