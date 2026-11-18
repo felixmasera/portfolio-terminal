@@ -66,8 +66,16 @@ Los contadores se guardan en Netlify Blobs (`chat-limites`) con la IP cifrada.
 - Botón fijo abajo a la derecha (✉) y "Hablemos" en **VER SERVICIOS** (también en `/#servicios`) abren un formulario de contacto.
   Va por **Netlify Forms**: el mensaje llega al mail que configures en Netlify (Forms → notificaciones) y tu dirección no aparece en la página.
   Requiere tener activada la detección de formularios del sitio en Netlify.
-- Vista previa al compartir el link: `og-image.png` (1200×630) y las etiquetas `og:`/`twitter:` del `<head>`.
-
-## Versión terminal
-En `/terminal/` hay una segunda versión del portfolio: una sesión de terminal (zsh) con archivos (`ls`, `cd`, `cat`), `./contacto.sh`, demos y secretos.
-Usa los mismos datos de `js/data.js`; el inglés está en `terminal/en.js`. El comando `cuarto` vuelve a esta versión retro.
+- Vista previa al compartir el link: `og-image.png` (1200×630) y las etiquetas `og:`/`twitter:` del `<head>`.
+
+
+
+## Dos versiones
+- **Portada (`/`)**: el portfolio como sesión de terminal (zsh): archivos (`ls`, `cd`, `cat`), `./contacto.sh`, demos y secretos. Archivos: `index.html` y `terminal/`.
+- **Cuarto retro (`/cuarto/`)**: `cuarto/index.html`. Usa `css/`, `js/` y `assets/` de la raíz gracias a las reglas de `netlify.toml`.
+- Las dos leen `js/data.js`; el inglés de la terminal está en `terminal/en.js`. El comando `cuarto` y el botón ">_ TERMINAL" las conectan.
+- Imagen al compartir: `og-image.png` (terminal) y `og-cuarto.png` (cuarto).
+- Para probar el cuarto en la compu hace falta `netlify dev` (el servidor de Python no aplica las reglas de `/cuarto/`).
+
+Usa los mismos datos de `js/data.js`; el inglés está en `terminal/en.js`. El comando `cuarto` vuelve a esta versión retro.
+
