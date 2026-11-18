@@ -922,6 +922,11 @@
         </div>`;
   }
   const backBtn = `<button class="back" data-go="home">◄ VOLVER</button>`;
+  // la letra pixel no tiene mayúsculas con tilde: se dibuja la vocal sin tilde y la tilde con CSS (.acc);
+  // los lectores de pantalla leen el texto original
+  const pixelText = (t) => /[ÁÉÍÓÚ]/.test(t)
+    ? `<span class="sr-only">${esc(t)}</span><span aria-hidden="true">${esc(t).replace(/[ÁÉÍÓÚ]/g, c => `<span class="acc">${"AEIOU"["ÁÉÍÓÚ".indexOf(c)]}</span>`)}</span>`
+    : esc(t);
   // convierte "fiverr.com/usuario" o "https://..." (ya escapado) en links
   const linkify = (text) => text.replace(/\b((?:https?:\/\/)?(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)+\/[^\s<]*[^\s<.,;:!?)])/gi,
     (m) => `<a href="${/^https?:/i.test(m) ? m : "https://" + m}" target="_blank" rel="noopener">${m}</a>`);
@@ -968,7 +973,7 @@
     $("#view-habilidades").innerHTML = `
       <div class="sec-head">${backBtn}<h2 class="sec-title">HABILIDADES</h2><span class="sec-sub">STATS DEL PERSONAJE</span></div>
       <div class="skills">${D.habilidades.map(g => `
-        <div class="panel"><h3>&gt; ${esc(g.grupo)}</h3>
+        <div class="panel"><h3>&gt; ${pixelText(g.grupo)}</h3>
           ${g.items.map(s => {
             const n = Math.round(clamp(s.nivel, 0, 100) / 10);
             return `<div class="skill"><span class="skill-name">${esc(s.nombre)}</span><span class="skill-lv">LV ${String(n).padStart(2, "0")}</span>
