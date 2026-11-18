@@ -444,8 +444,6 @@ body:not(.idle) #hud .hud-row > * { pointer-events: none; }
 /* foto ampliada: siempre entera; si no entra, se puede scrollear */
 .zoom { overflow: auto; }
 @media (max-width: 600px) { .zoom img { max-width: calc(100vw - 32px); max-height: calc(100vh - 150px); } }
-/* portada de las tarjetas con la primera foto */
-.cart-front .cart-art.cover { aspect-ratio: 16 / 10; }
 /* Game Boy: habilidades con el nombre completo y la barra debajo */
 .gb-page .gb-skill { margin: 0 0 4px; line-height: 1.5; }
 .gb-skill .gb-bar { display: block; width: 100%; margin: 1px 0 0; }

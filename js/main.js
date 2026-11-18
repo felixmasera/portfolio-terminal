@@ -885,7 +885,7 @@
     const p = secret ? { resumen: "", tech: [], ...(D.secretos || [])[i] } : D.proyectos[i];
     return { p, i, secret, label: secret ? `BONUS ${i + 1}` : stage(i), color: secret ? i + 2 : i };
   };
-  // tarjeta que se da vuelta: frente con la info, dorso con las fotos (o la descripción si no hay fotos)
+  // tarjeta que se da vuelta: frente siempre igual (portada STAGE con color), dorso con las fotos (o la descripción si no hay fotos)
   function cardHTML(id) {
     const { p, label, color } = getProject(id);
     const imgs = shots(p);
@@ -893,7 +893,7 @@
         <div class="cart flip" tabindex="0" role="button" aria-pressed="false" data-flip="${id}" aria-label="${esc(p.titulo)}: dar vuelta la tarjeta">
           <div class="cart-inner">
             <div class="cart-face cart-front">
-              <div class="cart-art${imgs[0] ? " cover" : ""}" style="${imgs[0] ? `background:#0b0618 url('${esc(imgs[0])}') center top / cover no-repeat` : art({}, color)}">${imgs[0] ? "" : esc(label)}</div>
+              <div class="cart-art" style="${art({}, color)}">${esc(label)}</div>
               <div class="cart-body">
                 <span class="cart-stage">${esc(label)}${p.anio ? ` · ${esc(p.anio)}` : ""}</span>
                 <span class="cart-title">${esc(p.titulo)}</span>
@@ -1032,7 +1032,7 @@
     $(".modal-box", modal).innerHTML = `
       <div class="cart-art${first ? " has-img" : ""}" style="${art(first ? { imagen: first } : {}, color)}">${first ? "" : esc(label)}</div>
       <div class="modal-body">
-        <span class="cart-stage">${esc(label)} · ${esc(p.anio || "")}</span>
+        <span class="cart-stage">${esc(label)}${p.anio ? ` · ${esc(p.anio)}` : ""}</span>
         <h2 id="modal-title">${esc(p.titulo)}</h2>
         <p>${esc(p.descripcion || p.resumen)}</p>
         <div class="tags">${(p.tech || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
