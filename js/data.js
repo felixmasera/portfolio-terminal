@@ -1,0 +1,157 @@
+/* =========================================================
+   DATOS DE FELIX — editá solo este archivo.
+   Todo lo que aparece dentro del tele sale de acá.
+   ========================================================= */
+window.PORTFOLIO = {
+  nombre: "Felix Masera",
+  iniciales: "FM",
+  rol: "Automatización e IA",
+  ubicacion: "Mendoza, AR",
+  disponible: true, // muestra "DISPONIBLE PARA PROYECTOS"
+  pantallaInicio: true, // pantalla "PRESS START" al entrar (activa el sonido). false = entrar directo al cuarto
+  nene: false, // true = el nene leyendo en el puf (y jugando al prender la consola). false = cuarto vacío
+
+  // Ruta a una foto/avatar (ej: "assets/avatar.png"). Si queda vacío se usan las iniciales.
+  avatar: "",
+
+  bio: [
+    "Hola, soy Felix. Automatizo procesos en un estudio contable y, desde 2025, hago automatizaciones freelance: bots de Telegram y WhatsApp, flujos con n8n y Apps Script, y herramientas en Python.",
+    "Construyo con ayuda de IA (Claude): yo diseño la solución, la armo, la pruebo y la pongo en marcha. Nada se presenta ni se paga sin validación humana, todo se prueba sobre copias y los datos se anonimizan antes de pasar por IA.",
+    "Fuera de la compu soy retro: reparo PlayStation 1 y le instalé un GDEMU a mi Dreamcast.",
+  ],
+
+  // Se muestra en PERFIL como "QUEST LOG"
+  experiencia: [
+    { puesto: "Automatización de procesos", lugar: "Estudio contable", periodo: "Hoy", detalle: "Motor de extracción bancaria, facturas emitidas por rubro descargadas de AFIP/ARCA cada mes, asiento de reclasificación importable en Tango y calendario impositivo con validación humana." },
+    { puesto: "Automatización freelance", lugar: "Fiverr · Workana · Upwork", periodo: "2025 — hoy", detalle: "Bots de Telegram y WhatsApp y flujos en n8n y Apps Script a medida. Ej.: bot de vinos (ventas, gastos y stock en Sheets) y demo de alertas de vencimientos impositivos (Sheet + Gmail + log). USD 20/h." },
+    { puesto: "AI Automation", lugar: "Soy Henry", periodo: "En curso", detalle: "Formación en automatización con inteligencia artificial." },
+    { puesto: "Python", lugar: "Coderhouse", periodo: "2023", detalle: "Curso de 52 horas (13 semanas). Top 10 del curso." },
+    { puesto: "Ciberseguridad", lugar: "Coderhouse", periodo: "2022", detalle: "Curso de 30 horas (8 semanas), certificado por Delta Protect." },
+  ],
+
+  proyectos: [
+    {
+      titulo: "Motor de extracción bancaria",
+      anio: "2025",
+      resumen: "Convierte extractos bancarios (PDF o escaneados) en un Excel clasificado y conciliado.",
+      descripcion: "OCR y un parser por banco. Cada movimiento se clasifica con un diccionario concepto→cuenta que aprende de las correcciones (fuzzy matching). Lo que queda debajo de 0,85 de confianza va a una hoja de revisión humana. Los datos se anonimizan antes de cualquier uso de IA y se controla que cierren los saldos. La v3, todavía en pruebas, suma un resumen de gastos bancarios por categoría (imp. a los débitos y créditos, comisiones, IVA, percepciones, IIBB, SIRCREB), una propuesta de asiento balanceado y la conciliación contra el mayor con cheques pendientes. Se usa en varias empresas del estudio, probado con extractos de 2025 y 2026. 26 tests automatizados.",
+      tech: ["Python", "OCR", "rapidfuzz", "Excel", "pytest"],
+      demo: "",
+      codigo: "",
+      imagen: "",
+    },
+    {
+      titulo: "Penny",
+      anio: "2026",
+      resumen: "Web app y bot de Telegram para mis finanzas personales.",
+      descripcion: "Registra gastos a partir de un texto o de la foto del ticket, los guarda en Google Sheets y muestra mi cartera de IOL en vivo. La uso todos los días.",
+      tech: ["Telegram", "Google Sheets", "IA", "IOL"],
+      demo: "",
+      codigo: "",
+      imagen: "assets/penny-1.webp",
+      imagenes: ["assets/penny-1.webp", "assets/penny-2.webp"], // varias fotos: se pasan con las flechas
+    },
+    {
+      titulo: "Bot de WhatsApp para peluquería",
+      anio: "2026",
+      resumen: "Demo: saca turnos por especialista desde WhatsApp.",
+      descripcion: "El cliente pide turno por WhatsApp, elige especialista y el bot reserva en Google Calendar según la disponibilidad de cada uno. Armado como demo.",
+      tech: ["WhatsApp", "Google Calendar", "IA"],
+      demo: "",
+      codigo: "",
+      imagen: "assets/peluqueria-1.webp",
+    },
+    {
+      titulo: "Agente Diario",
+      anio: "2026",
+      resumen: "Newsletter gratis en español: \"vibecodeá sin romper nada\".",
+      descripcion: "Tips para que cualquiera, aunque no programe, construya con IA de forma segura. Lo opera un agente de IA de punta a punta: investiga, redacta, publica cada día hábil y crece en X. Al 21/10/2026: 7 ediciones, 66,7% de apertura en la #7, más de 140 posts en X y una respuesta con ~3.660 vistas. Uno de sus flujos de n8n está aprobado en la galería oficial (n8n.io/workflows/21114). Cuenta en X: x.com/AgenteDiario.",
+      tech: ["beehiiv", "n8n", "X", "Gumroad", "Agentes de IA"],
+      demo: "https://agentediario.beehiiv.com",
+      codigo: "https://n8n.io/workflows/21114",
+      imagen: "",
+    },
+  ],
+
+  // nivel: 0 a 100 (modesto, a ajustar por Felix)
+  habilidades: [
+    { grupo: "AUTOMATIZACIÓN", items: [
+      { nombre: "n8n", nivel: 70 },
+      { nombre: "Google Apps Script", nivel: 60 },
+      { nombre: "Bots de Telegram", nivel: 70 },
+      { nombre: "Bots de WhatsApp", nivel: 55 },
+    ]},
+    { grupo: "IA", items: [
+      { nombre: "Agentes de IA", nivel: 65 },
+      { nombre: "Claude / APIs de IA", nivel: 65 },
+      { nombre: "Prompts", nivel: 70 },
+    ]},
+    { grupo: "DATOS", items: [
+      { nombre: "Python", nivel: 55 },
+      { nombre: "Google Sheets / Excel", nivel: 75 },
+      { nombre: "OCR", nivel: 50 },
+    ]},
+  ],
+
+  contacto: {
+    email: "", // vacío = el mail no aparece en la página: los mensajes llegan por el formulario (Netlify Forms)
+    github: "", // vacío = no se muestra
+    linkedin: "https://www.linkedin.com/in/felix-masera-5a8928152",
+    cv: "assets/CV_Felix_Masera_ES.pdf",
+  },
+  // Fiverr: https://www.fiverr.com/felixmasera (contacto no tiene campo propio; va en el texto de la pizza)
+
+  /* ---------- OBJETOS DEL CUARTO ---------- */
+
+  // Caja de pizza → abre CONTACTO con este mensaje
+  pizza: {
+    titulo: "PEDÍ TU AUTOMATIZACIÓN",
+    texto: "¿Tenés una tarea repetitiva que te come horas? Contame y vemos cómo automatizarla. También estoy en Fiverr: fiverr.com/felixmasera",
+  },
+
+  // Game Boy → CV en miniatura (usa nombre, rol, experiencia y habilidades de arriba)
+  gameboy: {
+    titulo: "CV.GB",
+  },
+
+  // Cómic del piso → un caso de estudio contado como historieta (4 a 6 viñetas)
+  historieta: {
+    titulo: "LA AVENTURA DEL MOTOR BANCARIO",
+    vinetas: [
+      { titulo: "EL PROBLEMA", texto: "Cada mes había que pasar a mano los movimientos de extractos bancarios, cada banco con su propio formato.", icono: "😩" },
+      { titulo: "LA IDEA", texto: "¿Y si un programa lee el PDF, entiende cada movimiento y lo manda a su cuenta?", icono: "💡" },
+      { titulo: "MANOS A LA OBRA", texto: "OCR, un parser por banco y un diccionario que aprende de cada corrección. Los datos se anonimizan antes de pasar por IA.", icono: "🛠️" },
+      { titulo: "¡POW!", texto: "No todo se puede adivinar: lo dudoso (menos de 0,85 de confianza) va a una hoja para que lo revise una persona.", icono: "💥" },
+      { titulo: "EL FINAL", texto: "Excel ordenado, saldos controlados y 26 tests en verde. Ya se usa en varias empresas del estudio. FIN.", icono: "🏆" },
+    ],
+  },
+
+  // Sección secreta (se abre con ↑↑↓↓←→←→ B A)
+  secretos: [
+    { titulo: "GDEMU en Dreamcast", anio: "2025", descripcion: "Le soldé un GDEMU a una Dreamcast: reemplaza el lector óptico y carga los juegos desde una tarjeta SD.", tech: ["Retro", "Soldadura"] },
+    { titulo: "PS1 reparadas", anio: "2025", descripcion: "Reparo consolas PlayStation 1.", tech: ["Retro", "Electrónica"] },
+  ],
+
+  // Monstruito: el agente de la compu vieja
+  agente: {
+    nombre: "MONSTRUITO",
+    saludo: "¡Hola! Soy Monstruito, el asistente de este cuarto. Preguntame qué hace Felix, en qué proyectos trabajó o cómo contactarlo.",
+    // Si el sitio está en Netlify con la función de IA, se usa esta ruta.
+    // Sin servidor, Monstruito responde solo con lo que está en este archivo.
+    endpoint: "/api/chat",
+  },
+
+  // Clima de la ventana: muestra el clima real de esta ciudad (lluvia, tormenta, nublado, niebla…).
+  // Coordenadas: buscá tu ciudad en Google Maps, click derecho → copiá latitud y longitud.
+  // Para probar un clima: agregá ?clima=lluvia (o tormenta, llovizna, nublado, niebla, despejado) a la URL.
+  clima: {
+    ciudad: "Mendoza",
+    lat: -32.89,
+    lon: -68.83,
+  },
+
+  // Récords del arcade: se guardan online si existe esta ruta (Netlify), si no en el navegador
+  arcade: {
+    endpoint: "/api/scores",
+  },
+};
