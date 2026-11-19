@@ -17,6 +17,10 @@ Publicado en https://felixmasera-portfolio.netlify.app
 | `js/data.js` | **Tus datos**: presentación, proyectos, habilidades, contacto. Editá este archivo. |
 | `assets/CV_Felix_Masera_ES.pdf` y `_EN.pdf` | Los CV que abre `cv` (según el idioma), sin teléfono ni mail. Se generan con `node cv/generar.mjs` desde `cv/cv-es.html` y `cv/cv-en.html`. |
 | `og-image.png` | Imagen al compartir el link (1200×630). |
+| `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | Ícono de la pestaña y del acceso directo en el celular. |
+| `404.html` + `terminal/404.js` | Página para direcciones que no existen, con forma de terminal (`cd: no existe el directorio`). |
+| `build.mjs` | Arma `dist/` y pone sola la versión (`?v=`) de cada CSS y JS. |
+| `check.mjs` | Revisa `dist/` antes de publicar: archivos que falten, mails, teléfonos, trabajos de caja, títulos de Engineer, CV de más de una página. Si algo falla, no se publica. |
 | `netlify/functions/chat.mjs` | Monstruito (`preguntar`): Claude Haiku con límite diario. |
 
 ## Cosas que hace
@@ -39,10 +43,13 @@ Después abrí http://localhost:5173. Sin Netlify, Monstruito responde "durmiend
 ## Publicar cambios
 El sitio se publica desde `dist/`, que arma `build.mjs` solo con lo que figura en `INCLUDE`.
 ```bash
-node build.mjs
-npx netlify-cli deploy --prod --no-build --dir dist --functions netlify/functions
+npm run check      # arma dist/ y lo revisa, sin publicar
+npm run borrador   # lo publica en un link de prueba (borrador--felixmasera-portfolio.netlify.app)
+npm run deploy     # lo publica en el sitio real
 ```
-Si cambiás CSS o JS, subí el número `?v=` en `index.html` para que los visitantes no vean la versión vieja.
+Las tres arman y revisan antes; si `check.mjs` encuentra algo, cortan sin publicar.
+La versión `?v=` de cada CSS y JS la pone `build.mjs` sola (en el código queda `?v=dev`): no hay que tocarla.
+Si cambiás un CV, primero `npm run cv` para regenerar los PDF.
 
 ## Límite del chat con IA
 En `netlify/functions/chat.mjs`: 10 preguntas por visitante por día y 300 en total por día

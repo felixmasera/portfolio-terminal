@@ -3,6 +3,13 @@
   "private": true,
   "type": "module",
   "description": "Portfolio en forma de terminal, con funciones de Netlify para el chat con IA",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs && node check.mjs",
+    "cv": "node cv/generar.mjs",
+    "borrador": "node build.mjs && node check.mjs && npx -y netlify-cli@latest deploy --no-build --dir dist --functions netlify/functions --alias borrador",
+    "deploy": "node build.mjs && node check.mjs && npx -y netlify-cli@latest deploy --prod --no-build --dir dist --functions netlify/functions"
+  },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.137.0",
     "@netlify/blobs": "^11.1.5"

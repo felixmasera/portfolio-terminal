@@ -3,10 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <!-- qué puede cargar la página: solo sus propios archivos, la fuente de Google y el clima (Open-Meteo) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.open-meteo.com; form-action 'self'; base-uri 'self'; object-src 'none'">
   <title>Felix Masera — Automatización e IA con n8n y bots de WhatsApp | Mendoza</title>
   <meta name="description" content="Automatizo tareas con n8n, agentes de IA y bots de WhatsApp y Telegram para pymes, emprendedores y equipos remotos, con aprobación humana. Desde Mendoza.">
   <link rel="canonical" href="https://felixmasera-portfolio.netlify.app/">
   <meta name="theme-color" content="#0a0a0c">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <!-- vista previa al compartir el link (WhatsApp, LinkedIn, X, etc.) -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_AR">
@@ -25,7 +30,26 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/terminal/terminal.css?v=56">
+  <link rel="stylesheet" href="/terminal/terminal.css?v=dev">
+  <!-- datos para Google (quién es, dónde está y sus perfiles); sin mail ni teléfono -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Felix Masera",
+    "jobTitle": "Automatización e IA",
+    "description": "Automatizaciones con n8n, agentes de IA con aprobación humana y bots de WhatsApp y Telegram para pymes, emprendedores y equipos remotos.",
+    "url": "https://felixmasera-portfolio.netlify.app/",
+    "image": "https://felixmasera-portfolio.netlify.app/og-image.png",
+    "address": { "@type": "PostalAddress", "addressLocality": "Mendoza", "addressCountry": "AR" },
+    "knowsAbout": ["n8n", "Agentes de IA", "Bots de WhatsApp", "Bots de Telegram", "Google Apps Script", "Google Sheets", "Python", "RAG"],
+    "sameAs": [
+      "https://www.linkedin.com/in/felix-masera-5a8928152",
+      "https://github.com/felixmasera",
+      "https://n8n.io/creators/agentediario"
+    ]
+  }
+  </script>
 </head>
 <body>
   <!-- ============ PORTFOLIO EN TERMINAL ============
@@ -92,8 +116,8 @@
     <input name="form-name" value="contacto"><input name="empresa-web"><input name="nombre"><input name="email"><textarea name="mensaje"></textarea>
   </form>
 
-  <script src="/js/data.js?v=56"></script>
-  <script src="/terminal/en.js?v=56"></script>
-  <script src="/terminal/terminal.js?v=56"></script>
+  <script src="/js/data.js?v=dev"></script>
+  <script src="/terminal/en.js?v=dev"></script>
+  <script src="/terminal/terminal.js?v=dev"></script>
 </body>
 </html>

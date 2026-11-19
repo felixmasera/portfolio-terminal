@@ -151,4 +151,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .hab .barra-lv { grid-column: 1 / -1; grid-row: 2; }
   .cvhab { grid-template-columns: 1fr; margin-bottom: 4px; }
 }
+/* iPhone agranda la página al tocar un campo con letra de menos de 16 px y no vuelve: la línea de comandos usa 16 px */
+@media (max-width: 700px) and (pointer: coarse) { .activa input { font-size: 16px; } }
 @media (prefers-reduced-motion: reduce) { .logro-aviso { animation: none; } }

@@ -43,8 +43,8 @@ async function loadPortfolio(origin) {
   if (!res.ok) throw new Error(`No pude leer data.js (${res.status})`);
   const sandbox = { window: {} };
   vm.runInNewContext(await res.text(), sandbox, { timeout: 200 });
-  // lo que era solo del cuarto retro (pizza, Game Boy, cómic, arcade) no se le pasa al agente
-  const { agente, arcade, pizza, gameboy, historieta, pantallaInicio, nene, ...datos } = sandbox.window.PORTFOLIO;
+  // la configuración del propio agente y del clima no le sirve para responder
+  const { agente, clima, ...datos } = sandbox.window.PORTFOLIO;
   cached = { datos, nombreAgente: (agente && agente.nombre) || "Monstruito" };
   return cached;
 }

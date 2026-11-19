@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <title>404 — Felix Masera</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a0a0c">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/terminal/terminal.css?v=dev">
+</head>
+<body>
+  <!-- Página para direcciones que no existen (Netlify la muestra sola). /terminal/404.js pone la ruta y el idioma. -->
+  <div class="ventana">
+    <header class="barra">
+      <span class="luces" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="titulo">visitante@portfolio: ~ — zsh</span>
+    </header>
+    <main class="pantalla">
+      <div class="salida">
+        <p class="eco"><span class="ps1">visitante@portfolio:~$</span> cd <span id="ruta">/esta-pagina</span></p>
+        <p class="err" id="error">cd: no existe el directorio: <span id="ruta2">/esta-pagina</span></p>
+        <p class="dim" id="explica">(error 404: la página no existe o se movió)</p>
+        <p class="eco"><span class="ps1">visitante@portfolio:~$</span> <a href="/" id="volver">cd ~  → volver al portfolio</a></p>
+      </div>
+    </main>
+  </div>
+  <script src="/terminal/404.js?v=dev"></script>
+</body>
+</html>

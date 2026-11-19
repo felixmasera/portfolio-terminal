@@ -1,16 +1,41 @@
 [build]
-  command = "node build.mjs"
+  command = "node build.mjs && node check.mjs"
   publish = "dist"
   functions = "netlify/functions"
 
-# CV: un día en caché y después se actualiza en segundo plano
+# Seguridad básica para todo el sitio (la lista de qué puede cargar cada página está en su <meta> CSP)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+
+# CSS y JS: se guardan un año en el navegador. Es seguro porque build.mjs les cambia el ?v= cada vez
+# que cambian, así que un archivo nuevo siempre tiene otra dirección.
+[[headers]]
+  for = "/terminal/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# CV e íconos: un día en caché y después se actualizan en segundo plano
 [[headers]]
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
 
-# index.html, css y js (incluido data.js) quedan con la revalidación normal de Netlify,
-# así cualquier cambio se ve al instante.
+[[headers]]
+  for = "/favicon*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+# index.html queda con la revalidación normal de Netlify, así cualquier cambio se ve al instante.
 
 # El sitio es solo la terminal. Las direcciones viejas (el cuarto retro y /terminal/) llevan a la portada.
 [[redirects]]
