@@ -37,6 +37,14 @@
 
 # index.html queda con la revalidación normal de Netlify, así cualquier cambio se ve al instante.
 
+# La dirección vieja de Netlify lleva al dominio propio. Los borradores (borrador--felixmasera-portfolio…)
+# tienen otra dirección, así que no se redirigen y se pueden seguir probando.
+[[redirects]]
+  from = "https://felixmasera-portfolio.netlify.app/*"
+  to = "https://agentediario.com/:splat"
+  status = 301
+  force = true
+
 # El sitio es solo la terminal. Las direcciones viejas (el cuarto retro y /terminal/) llevan a la portada.
 [[redirects]]
   from = "/cuarto/*"

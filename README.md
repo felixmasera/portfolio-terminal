@@ -5,7 +5,7 @@ El portfolio de Felix Masera es una sesión de terminal (zsh): arranca con `neof
 comandos de verdad (`ls`, `cd`, `cat`, `open`, `man felix`, `history`, Tab, ↑ ↓, Ctrl+L, Ctrl+C).
 En el celular hay una barra de atajos abajo y todo se puede tocar.
 
-Publicado en https://felixmasera-portfolio.netlify.app
+Publicado en https://agentediario.com (la dirección vieja de Netlify redirige ahí)
 
 ## Archivos
 | Archivo | Qué tiene |
@@ -34,6 +34,11 @@ Publicado en https://felixmasera-portfolio.netlify.app
 - **Extras**: `tema <color>`, `lang en`, `clima`.
 - El orden de los proyectos en la terminal está en `ORDEN`, dentro de `terminal/terminal.js`.
 
+## Dominio y respaldo
+- El sitio vive en https://agentediario.com (DNS en Cloudflare, sin Netlify DNS: así sigue andando el mail).
+  `netlify.toml` redirige `felixmasera-portfolio.netlify.app` a ese dominio.
+- El código está respaldado en un repositorio privado de GitHub: https://github.com/felixmasera/portfolio-terminal
+
 ## Verlo en tu compu
 ```bash
 python -m http.server 5173
@@ -44,7 +49,7 @@ Después abrí http://localhost:5173. Sin Netlify, Monstruito responde "durmiend
 El sitio se publica desde `dist/`, que arma `build.mjs` solo con lo que figura en `INCLUDE`.
 ```bash
 npm run check      # arma dist/ y lo revisa, sin publicar
-npm run borrador   # lo publica en un link de prueba (borrador--felixmasera-portfolio.netlify.app)
+npm run borrador   # lo publica en un link de prueba (borrador--felixmasera-portfolio.netlify.app, que no redirige)
 npm run deploy     # lo publica en el sitio real
 ```
 Las tres arman y revisan antes; si `check.mjs` encuentra algo, cortan sin publicar.

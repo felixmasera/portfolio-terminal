@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://felixmasera-portfolio.netlify.app/sitemap.xml
+Sitemap: https://agentediario.com/sitemap.xml

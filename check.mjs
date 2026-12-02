@@ -37,6 +37,9 @@ const PROHIBIDO = [
   [/\bAFIP\b|\bTango\b|estudio contable/i, "enfoque contable (AFIP, Tango, estudio contable)"],
   [/USD\s?20/i, "precio por hora"],
   [/penny-3\.png/i, "penny-3.png"],
+  [/felixmasera-portfolio\.netlify\.app/i, "la dirección vieja de Netlify (va agentediario.com)"],
+  [/gumroad/i, "el link a Gumroad"],
+  [/66[,.]7\s?%|\b7 (ediciones|issues)\b|140\+? posts/i, "métricas de Agente Diario"],
 ];
 const textos = [...todos.filter(p => /\.(html|js|txt|xml|json|svg)$/.test(p)), "cv/cv-es.html", "cv/cv-en.html"];
 for (const p of textos) {

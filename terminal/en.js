@@ -3,7 +3,7 @@
 window.PORTFOLIO_EN = {
   bio: [
     "Hi, I'm Felix. I automate back-office processes at a real company (data extraction from PDFs, reports, alerts) and, since 2025, I build freelance automations: Telegram and WhatsApp bots, n8n and Apps Script workflows, and Python tools.",
-    "I build with the help of AI (Claude): I design the solution, build it, test it and put it into production. Nothing is delivered or billed without human validation, everything is tested on copies, and data is anonymized before going through AI.",
+    "I build with the help of AI (Claude): I design the solution, build it, test it and put it into production. Nothing is submitted or paid out without human validation, everything is tested on copies, and data is anonymized before going through AI.",
     "Away from the computer I'm into retro: I repair PlayStation 1 consoles and installed a GDEMU in my Dreamcast.",
   ],
   ubicacion: "Mendoza, Argentina",
@@ -13,8 +13,8 @@ window.PORTFOLIO_EN = {
   // experiencia.txt en inglés (por "puesto" en data.js)
   experiencia: {
     "Automatización de back office": { puesto: "Back-office automation", periodo: "Now", detalle: "Data extraction from PDFs, automated reports and alerts, and the bank statement extraction engine in production." },
-    "Automatización freelance": { puesto: "Freelance automation", periodo: "2025 — now", detalle: "Custom Telegram and WhatsApp bots and n8n and Apps Script workflows. E.g.: a wine bot (sales, expenses and stock in Sheets) and a demo of automatic due-date alerts and reminders (Sheet + Gmail + log)." },
-    "AI Automation": { periodo: "In progress", detalle: "Training in automation with artificial intelligence." },
+    "Automatización freelance": { puesto: "Freelance automation", lugar: "Remote", periodo: "2025 — now", detalle: "Custom Telegram and WhatsApp bots and n8n and Apps Script workflows. E.g.: a wine bot (sales, expenses and stock in Sheets) and a demo of automatic due-date alerts and reminders (Sheet + Gmail + log)." },
+    "Automatización con IA": { puesto: "AI Automation", periodo: "In progress", detalle: "Training in automation with artificial intelligence." },
     "Python": { detalle: "52-hour course (13 weeks). Top 10 of the class." },
     "Ciberseguridad": { puesto: "Cybersecurity", detalle: "30-hour course (8 weeks), certified by Delta Protect." },
   },
@@ -53,7 +53,7 @@ window.PORTFOLIO_EN = {
     "Agente Diario": {
       titulo: "Agente Diario",
       resumen: "Spanish-language AI newsletter run end to end by an AI agent (October 2026).",
-      descripcion: "Daily Spanish-language newsletter about AI, agents and vibe coding, run end to end by an AI agent (research, writing, publishing and X) during October 2026. As of 10/21/2026: 7 issues, 66.7% open rate on #7 and 140+ posts on X.",
+      descripcion: "Daily Spanish-language newsletter about AI, agents and vibe coding, run end to end by an AI agent (research, writing, publishing and X) during October 2026.",
     },
     "VinosAgrelo": {
       titulo: "VinosAgrelo",
@@ -72,8 +72,20 @@ window.PORTFOLIO_EN = {
     },
     "Agente de reservas para una bodega": {
       titulo: "Booking agent for a winery",
-      resumen: "Helps tourists choose and book an experience at a winery.",
-      descripcion: "Recommends the experience that best fits each tourist, checks that the date is available and, once the booking is confirmed, prepares the WhatsApp and email messages.",
+      resumen: "Demo: helps tourists choose and book an experience at a winery.",
+      descripcion: "Recommends the experience that best fits each tourist, checks that the date is available and, once the booking is confirmed, prepares the WhatsApp and email messages. Built as a demo.",
+    },
+    "Revisá tu publicación": {
+      titulo: "Revisá tu publicación",
+      resumen: "Listing check-up for Mercado Libre sellers.",
+      descripcion: "A website for Mercado Libre sellers: they connect their account with Mercado Libre's official button (OAuth) and get a check-up of each listing, with a 0 to 100 score, what it's missing (title, photos, specs, description) and a new title and description.",
+      tech: ["Mercado Libre API", "OAuth"],
+    },
+    "TabSnooze": {
+      titulo: "TabSnooze",
+      resumen: "Chrome extension that closes tabs and reopens them when you choose.",
+      descripcion: "Snoozes tabs until later today, this week, someday or a daily routine, and reopens them on time. It has labels, an archive and quick rescheduling, in Spanish, English and Portuguese. Everything is stored in the browser, with no accounts or servers. Published on the Chrome Web Store.",
+      tech: ["Chrome extension"],
     },
   },
   // CV en inglés para "cv" (mismo orden que cv en data.js)

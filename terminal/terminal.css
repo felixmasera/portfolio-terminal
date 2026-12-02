@@ -5,8 +5,8 @@
   --bar: #18181c;
   --line: #26262c;
   --ink: #d8d8dc;
-  --dim: #7c7c86;
-  --faint: #55555e;
+  --dim: #84848e;   /* 4.78:1 sobre la barra (#18181c) */
+  --faint: #6a6a74; /* solo detalles: subrayados y adornos */
   --acc: #3ff3ff;
   --acc-soft: rgba(63, 243, 255, .12);
   --ok: #3dff8a;

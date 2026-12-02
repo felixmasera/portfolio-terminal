@@ -11,6 +11,8 @@
   const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
   const leer = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const esTactil = matchMedia("(pointer: coarse)").matches;
+  // si la persona pidió menos movimiento en su sistema: sin tipeo letra por letra ni salidas que aparecen de a poco
+  const menosMovimiento = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   let idioma = leer("terminal-idioma") === "en" ? "en" : "es";
   const L = (es, en) => (idioma === "en" ? en : es);
@@ -51,7 +53,7 @@
     ],
   };
   const ORDEN = ["Agente revisor de comprobantes", "Agente de reservas para una bodega", "Agente investigador multiagente",
-    "Clasificador de mesa de ayuda con RAG", "Motor de extracción bancaria", "Penny", "VinosAgrelo", "Bot de WhatsApp para peluquería", "Agente Diario"];
+    "Clasificador de mesa de ayuda con RAG", "Motor de extracción bancaria", "Penny", "VinosAgrelo", "Revisá tu publicación", "Bot de WhatsApp para peluquería", "Agente Diario", "TabSnooze"];
   const posicion = (p) => (ORDEN.indexOf(p.titulo) + 1 || ORDEN.length + 1);
   const PROYECTOS = [...D.proyectos].sort((a, b) => posicion(a) - posicion(b));
   const proyectoT = (p) => ({ ...p, ...((idioma === "en" && EN.proyectos && EN.proyectos[p.titulo]) || {}) });
@@ -309,7 +311,7 @@ curl -X POST /  -d form-name=contacto  -d nombre="$nombre"  -d email="$mail"  -d
     for (const [texto, clase, ms] of lista) {
       if (id !== corrida) return 130;
       txt(texto, clase);
-      await sleep(ms ?? 450);
+      await sleep(menosMovimiento ? 0 : ms ?? 450);
     }
     return 0;
   }
@@ -468,8 +470,9 @@ ${SERVICIOS[idioma].map(([t]) => `       • ${esc(t)}`).join("\n")}
       const barra = txt("", "acc");
       for (let p = 0; p <= 100; p += 10) {
         if (id !== corrida) return 130;
+        if (menosMovimiento && p < 100) continue;
         barra.textContent = `${nombre}  [${"█".repeat(p / 10)}${"░".repeat(10 - p / 10)}] ${String(p).padStart(3)}%  ${kb}`;
-        await sleep(80);
+        await sleep(menosMovimiento ? 0 : 80);
       }
       descargar(r.nodo.url, nombre);
       txt(`✓ '${nombre}' ${L("guardado", "saved")}${kb ? ` (${kb})` : ""}`, "ok");
@@ -633,7 +636,8 @@ ${SERVICIOS[idioma].map(([t]) => `       • ${esc(t)}`).join("\n")}
       const ruta = ["ls", `cat ${N.sobre}`, `cd ${N.proy}`, "ls", `cat ${slug(proyectoT(revisor).titulo)}.md`, "cd ..", "demo"];
       for (const cmd of ruta) {
         await sleep(900);
-        for (const ch of cmd) { if (id !== corrida) return 130; input.value += ch; await sleep(55); }
+        if (menosMovimiento) input.value = cmd;
+        else for (const ch of cmd) { if (id !== corrida) return 130; input.value += ch; await sleep(55); }
         await sleep(250);
         if (id !== corrida) return 130;
         input.value = "";
