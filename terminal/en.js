@@ -75,6 +75,11 @@ window.PORTFOLIO_EN = {
       resumen: "Demo: helps tourists choose and book an experience at a winery.",
       descripcion: "Recommends the experience that best fits each tourist, checks that the date is available and, once the booking is confirmed, prepares the WhatsApp and email messages. Built as a demo.",
     },
+    "Flujo WhatsApp → Gmail": {
+      titulo: "WhatsApp → Gmail workflow",
+      resumen: "In real use: messages that reach a WhatsApp Business number are forwarded as emails to Gmail.",
+      descripcion: "An n8n workflow, in real use, that takes every message reaching a WhatsApp Business number (Meta API) and forwards it as an email to Gmail.",
+    },
     "Revisá tu publicación": {
       titulo: "Revisá tu publicación",
       resumen: "Listing check-up for Mercado Libre sellers.",

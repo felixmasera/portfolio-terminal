@@ -116,6 +116,15 @@ window.PORTFOLIO = {
       codigo: "",
     },
     {
+      titulo: "Flujo WhatsApp → Gmail",
+      anio: "",
+      resumen: "En uso real: los mensajes que llegan a un número de WhatsApp Business se reenvían como mail a Gmail.",
+      descripcion: "Un flujo de n8n, en uso real, que toma cada mensaje que llega a un número de WhatsApp Business (API de Meta) y lo reenvía como mail a Gmail.",
+      tech: ["n8n", "WhatsApp Business API", "Gmail"],
+      demo: "",
+      codigo: "",
+    },
+    {
       titulo: "Revisá tu publicación",
       anio: "",
       resumen: "Diagnóstico de publicaciones para vendedores de Mercado Libre.",
@@ -175,7 +184,7 @@ window.PORTFOLIO = {
       { puesto: "Administrativo", lugar: "Masera y Asociados", periodo: "2013 – 2019" },
     ],
     formacion: [
-      "AI Automation — Soy Henry (en curso)",
+      "Automatización con IA — Soy Henry (en curso)",
       "Python (52 h, top 10 del curso) y Ciberseguridad — Coderhouse",
       "Tecnicatura en Diseño y Animación Digital — Universidad Siglo 21 (2018)",
       "Bachiller Bilingüe — Colegio San Nicolás / Colegio Los Olivos, Mendoza",

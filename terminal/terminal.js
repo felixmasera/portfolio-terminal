@@ -53,7 +53,7 @@
     ],
   };
   const ORDEN = ["Agente revisor de comprobantes", "Agente de reservas para una bodega", "Agente investigador multiagente",
-    "Clasificador de mesa de ayuda con RAG", "Motor de extracción bancaria", "Penny", "VinosAgrelo", "Revisá tu publicación", "Bot de WhatsApp para peluquería", "Agente Diario", "TabSnooze"];
+    "Clasificador de mesa de ayuda con RAG", "Motor de extracción bancaria", "Penny", "VinosAgrelo", "Flujo WhatsApp → Gmail", "Revisá tu publicación", "Bot de WhatsApp para peluquería", "Agente Diario", "TabSnooze"];
   const posicion = (p) => (ORDEN.indexOf(p.titulo) + 1 || ORDEN.length + 1);
   const PROYECTOS = [...D.proyectos].sort((a, b) => posicion(a) - posicion(b));
   const proyectoT = (p) => ({ ...p, ...((idioma === "en" && EN.proyectos && EN.proyectos[p.titulo]) || {}) });
