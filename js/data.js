@@ -10,13 +10,18 @@ window.PORTFOLIO = {
   disponibilidad: "4 h por día, lunes a viernes · Mendoza (UTC-3)",
   // se destaca en neofetch
   destacado: {
-    texto: "Template aprobado en la galería oficial de n8n: extracción de transacciones de PDFs bancarios a Google Sheets con Gemini",
-    url: "https://n8n.io/workflows/21114",
+    texto: "Creador verificado de n8n, con 3 templates oficiales en la galería",
+    url: "https://n8n.io/creators/agentediario",
     perfil: "https://n8n.io/creators/agentediario",
+    templates: [
+      { texto: "extractos bancarios de PDF a Google Sheets", url: "https://n8n.io/workflows/21114" },
+      { texto: "triage de feedback NPS", url: "https://n8n.io/workflows/24281" },
+      { texto: "tickets de mantenimiento por WhatsApp con Claude y Google Sheets", url: "https://n8n.io/workflows/26786" },
+    ],
   },
 
   bio: [
-    "Hola, soy Felix. Automatizo procesos de back office en una empresa real (extracción de datos de PDFs, reportes, alertas) y, desde 2025, hago automatizaciones freelance: bots de Telegram y WhatsApp, flujos con n8n y Apps Script, y herramientas en Python.",
+    "Hola, soy Felix. Automatizo procesos de back office en una empresa real (extracción de datos de PDFs, reportes, alertas) y, desde 2025, hago automatizaciones freelance: bots de Telegram y WhatsApp, flujos con n8n y Apps Script, y herramientas en Python. Desde el 30 de diciembre de 2026 soy creador verificado de n8n (Agente Diario), con 3 templates oficiales en la galería.",
     "Construyo con ayuda de IA (Claude): yo diseño la solución, la armo, la pruebo y la pongo en marcha. Nada se presenta ni se paga sin validación humana, todo se prueba sobre copias y los datos se anonimizan antes de pasar por IA.",
     "Fuera de la compu soy retro: reparo PlayStation 1 y le instalé un GDEMU a mi Dreamcast.",
   ],
@@ -24,7 +29,7 @@ window.PORTFOLIO = {
   // experiencia.txt
   experiencia: [
     { puesto: "Automatización de back office", lugar: "Masera y Asociados", periodo: "Hoy", detalle: "Extracción de datos de PDFs, reportes y alertas automáticas, y el motor de extracción bancaria en producción." },
-    { puesto: "Automatización freelance", lugar: "Remoto", periodo: "2025 — hoy", detalle: "Bots de Telegram y WhatsApp y flujos en n8n y Apps Script a medida. Ej.: bot de vinos (ventas, gastos y stock en Sheets) y demo de alertas automáticas de vencimientos y recordatorios (Sheet + Gmail + log)." },
+    { puesto: "Automatización freelance", lugar: "Remoto", periodo: "2025 — hoy", detalle: "Bots de Telegram y WhatsApp y flujos en n8n y Apps Script a medida. Ej.: bot de vinos (ventas, gastos y stock en Sheets) y demo de alertas automáticas de vencimientos y recordatorios (Sheet + Gmail + log). Creador verificado de n8n, con 3 templates oficiales en la galería." },
     { puesto: "Automatización con IA", lugar: "Soy Henry", periodo: "En curso", detalle: "Formación en automatización con inteligencia artificial." },
     { puesto: "Python", lugar: "Coderhouse", periodo: "2023", detalle: "Curso de 52 horas (13 semanas). Top 10 del curso." },
     { puesto: "Ciberseguridad", lugar: "Coderhouse", periodo: "2022", detalle: "Curso de 30 horas (8 semanas), certificado por Delta Protect." },
@@ -35,7 +40,7 @@ window.PORTFOLIO = {
       titulo: "Motor de extracción bancaria",
       anio: "2025",
       resumen: "En producción: convierte extractos bancarios en PDF de distintos bancos en asientos clasificados.",
-      descripcion: "OCR y un parser por banco. Cada movimiento se clasifica con un diccionario concepto→cuenta que aprende de las correcciones (fuzzy matching). Lo que queda debajo de 0,85 de confianza va a una hoja de revisión humana. Los datos se anonimizan antes de cualquier uso de IA y se controla que cierren los saldos. La v3, todavía en pruebas, suma un resumen de gastos bancarios por categoría (imp. a los débitos y créditos, comisiones, IVA, percepciones, IIBB, SIRCREB), una propuesta de asiento balanceado y la conciliación contra el mayor con cheques pendientes. Está en producción en un back office real y procesa los extractos de unas 25 de ~100 empresas; probado con extractos de 2025 y 2026. 26 tests automatizados. El motor es privado; una versión con n8n y Gemini está aprobada como template en la galería oficial de n8n.",
+      descripcion: "OCR y un parser por banco. Cada movimiento se clasifica con un diccionario concepto→cuenta que aprende de las correcciones (fuzzy matching). Lo que queda debajo de 0,85 de confianza va a una hoja de revisión humana. Los datos se anonimizan antes de cualquier uso de IA y se controla que cierren los saldos. La v3, todavía en pruebas, suma un resumen de gastos bancarios por categoría (imp. a los débitos y créditos, comisiones, IVA, percepciones, IIBB, SIRCREB), una propuesta de asiento balanceado y la conciliación contra el mayor con cheques pendientes. Está en producción en un back office real y procesa los extractos de unas 25 de ~100 empresas; probado con extractos de 2025 y 2026. 26 tests automatizados. El motor es privado; una versión con n8n y Gemini es un template oficial en la galería de n8n.",
       tech: ["Python", "OCR", "rapidfuzz", "Excel", "pytest"],
       demo: "",
       codigo: "https://n8n.io/workflows/21114",
@@ -116,6 +121,24 @@ window.PORTFOLIO = {
       codigo: "",
     },
     {
+      titulo: "Triage de feedback NPS",
+      anio: "2026",
+      resumen: "Template oficial de n8n: clasifica feedback NPS con Claude y lo deriva a Airtable, Gmail y Slack.",
+      descripcion: "Template oficial en la galería de n8n. Cuando entra un feedback NPS en Airtable, busca al cliente en Postgres, Claude clasifica y resume el comentario, y el flujo deriva el caso a las tablas de Airtable, manda mails por Gmail, avisa en Slack y deja registro en Google Sheets. Lo que no se puede clasificar queda para revisión humana.",
+      tech: ["n8n", "Claude", "Airtable", "Google Sheets"],
+      demo: "",
+      codigo: "https://n8n.io/workflows/24281",
+    },
+    {
+      titulo: "Triage de tickets de mantenimiento por WhatsApp",
+      anio: "2026",
+      resumen: "Template oficial de n8n: convierte mensajes de WhatsApp en tickets clasificados con Claude.",
+      descripcion: "Template oficial en la galería de n8n. Toma mensajes de WhatsApp (texto, notas de voz y fotos), transcribe el audio, describe las fotos con Claude y clasifica categoría y urgencia. El ticket queda en Google Sheets, el equipo recibe aviso por Slack (y Gmail si es urgente) y quien escribió recibe confirmación por WhatsApp.",
+      tech: ["n8n", "Claude", "WhatsApp", "Google Sheets"],
+      demo: "",
+      codigo: "https://n8n.io/workflows/26786",
+    },
+    {
       titulo: "Flujo WhatsApp → Gmail",
       anio: "",
       resumen: "En uso real: los mensajes que llegan a un número de WhatsApp Business se reenvían como mail a Gmail.",
@@ -180,7 +203,7 @@ window.PORTFOLIO = {
     idiomas: "Español (nativo) · Inglés (B2) · Portugués (básico)",
     trabajos: [
       { puesto: "Automatización de back office", lugar: "Masera y Asociados", periodo: "2023 – actualidad", detalle: "Extracción de datos de PDFs, reportes y alertas automáticas; motor de extracción bancaria en producción." },
-      { puesto: "Automatizaciones freelance (n8n · Apps Script · IA)", lugar: "Remoto", periodo: "2025 – actualidad", detalle: "Bots de Telegram en uso real (VinosAgrelo, Penny) y flujos n8n con Google Sheets y Gmail, con registro y alertas." },
+      { puesto: "Automatizaciones freelance (n8n · Apps Script · IA)", lugar: "Remoto", periodo: "2025 – actualidad", detalle: "Bots de Telegram en uso real (VinosAgrelo, Penny) y flujos n8n con Google Sheets y Gmail, con registro y alertas. Creador verificado de n8n, con 3 templates oficiales." },
       { puesto: "Administrativo", lugar: "Masera y Asociados", periodo: "2013 – 2019" },
     ],
     formacion: [
@@ -191,7 +214,7 @@ window.PORTFOLIO = {
     ],
     // "git log": la carrera como historial de commits (de lo más nuevo a lo más viejo)
     historial: [
-      { anio: "hoy", tipo: "feat", texto: "agentes de IA con aprobación humana · template aprobado en la galería oficial de n8n" },
+      { anio: "hoy", tipo: "feat", texto: "creador verificado de n8n · 3 templates oficiales en la galería" },
       { anio: "2025", tipo: "feat", texto: "automatizaciones freelance: bots de Telegram en uso real y flujos n8n" },
       { anio: "2025", tipo: "feat", texto: "motor de extracción bancaria en producción" },
       { anio: "2023", tipo: "feat", texto: "automatización de back office en Masera y Asociados" },

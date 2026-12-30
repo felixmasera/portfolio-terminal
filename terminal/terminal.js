@@ -53,7 +53,7 @@
     ],
   };
   const ORDEN = ["Agente revisor de comprobantes", "Agente de reservas para una bodega", "Agente investigador multiagente",
-    "Clasificador de mesa de ayuda con RAG", "Motor de extracción bancaria", "Penny", "VinosAgrelo", "Flujo WhatsApp → Gmail", "Revisá tu publicación", "Bot de WhatsApp para peluquería", "Agente Diario", "TabSnooze"];
+    "Clasificador de mesa de ayuda con RAG", "Motor de extracción bancaria", "Triage de feedback NPS", "Triage de tickets de mantenimiento por WhatsApp", "Penny", "VinosAgrelo", "Flujo WhatsApp → Gmail", "Revisá tu publicación", "Bot de WhatsApp para peluquería", "Agente Diario", "TabSnooze"];
   const posicion = (p) => (ORDEN.indexOf(p.titulo) + 1 || ORDEN.length + 1);
   const PROYECTOS = [...D.proyectos].sort((a, b) => posicion(a) - posicion(b));
   const proyectoT = (p) => ({ ...p, ...((idioma === "en" && EN.proyectos && EN.proyectos[p.titulo]) || {}) });
@@ -424,7 +424,7 @@ ${SERVICIOS[idioma].map(([t]) => `       • ${esc(t)}`).join("\n")}
         ${dato("Bots", "WhatsApp · Telegram")}
         ${dato(L("Estado", "Status"), D.disponible ? `<span class="ok">●</span> ${L("disponible para proyectos", "available for projects")}` : L("agenda llena", "fully booked"))}
         ${D.disponibilidad ? dato(L("Horario", "Hours"), esc(L(D.disponibilidad, EN.disponibilidad || D.disponibilidad))) : ""}
-        ${D.destacado ? `<p class="destacado">★ <a href="${esc(D.destacado.url)}" target="_blank" rel="noopener">${esc(L(D.destacado.texto, EN.destacado || D.destacado.texto))}</a>${D.destacado.perfil ? ` · <a href="${esc(D.destacado.perfil)}" target="_blank" rel="noopener">${L("perfil de creador", "creator profile")}</a>` : ""}</p>` : ""}
+        ${D.destacado ? `<p class="destacado">★ <a href="${esc(D.destacado.url)}" target="_blank" rel="noopener">${esc(L(D.destacado.texto, EN.destacado || D.destacado.texto))}</a>${(D.destacado.templates || []).map((t, i) => ` · <a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(L(t.texto, (EN.destacadoTemplates || [])[i] || t.texto))}</a>`).join("")}${D.destacado.perfil ? ` · <a href="${esc(D.destacado.perfil)}" target="_blank" rel="noopener">${L("perfil de creador", "creator profile")}</a>` : ""}</p>` : ""}
         <div class="neo-colores" aria-hidden="true">${colores.map(c => `<i style="background:${c}"></i>`).join("")}</div>
       </div>`, "neo", "div");
     },
